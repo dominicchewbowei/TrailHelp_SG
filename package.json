@@ -1,0 +1,25 @@
+{
+  "name": "trailhelp_sg",
+  "version": "1.0.0",
+  "description": "our pocket trail buddy for Singapore. Find a trail, dodge the rain, hike it, and collect badges along the way.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dominicchewbowei/TrailHelp_SG.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dominicchewbowei/TrailHelp_SG/issues"
+  },
+  "homepage": "https://github.com/dominicchewbowei/TrailHelp_SG#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "postgres": "^4.3.0"
+  }
+}
