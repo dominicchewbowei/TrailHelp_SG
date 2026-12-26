@@ -27,9 +27,13 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.listen(port, () => {
-  console.log(`TrailHelp SG API listening on port ${port}`);
-});
+// Only start a local server when run directly (node app.js);
+// when Vercel imports this file, it just exports the app.
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`TrailHelp SG API listening on port ${port}`);
+  });
+}
 
 // Graceful shutdown: stop accepting new HTTP connections first (so
 // in-flight requests get to finish instead of being cut off), then
@@ -38,3 +42,5 @@ process.on('SIGINT', async () => {
   console.log('Server is gracefully shutting down');
   process.exit(0);
 });
+
+module.exports = app;x
