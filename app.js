@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
+const sql = require('./db');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -25,6 +26,44 @@ app.get('/', (req, res) => {
 // service is alive. Keep it free of any database calls so it stays cheap.
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+// List trails (lightweight: no geometry, so the list stays small).
+app.get('/api/trails', async (req, res) => {
+  try {
+    const trails = await sql`
+      SELECT id, slug, name, park, difficulty, length_m, est_duration_min,
+             trail_type, status, trailhead_lat, trailhead_lng, source
+      FROM trails
+      ORDER BY name
+    `;
+    res.json(trails);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
+});
+
+// Trail detail by slug, including GeoJSON geometry for the map.
+// The slug comes from the URL, so it is passed as a query parameter
+// (never string-built SQL) - this prevents SQL injection.
+app.get('/api/trails/:slug', async (req, res) => {
+  try {
+    const rows = await sql`
+      SELECT id, slug, name, park, difficulty, length_m, est_duration_min,
+             trail_type, status, trailhead_lat, trailhead_lng, geometry,
+             source, source_url
+      FROM trails
+      WHERE slug = ${req.params.slug}
+    `;
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Trail not found' });
+    }
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
 });
 
 // Only start a local server when run directly (node app.js);
