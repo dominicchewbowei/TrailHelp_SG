@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS trails (
+  id                 BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  slug               VARCHAR(120) NOT NULL UNIQUE,
+  name               VARCHAR(200) NOT NULL,
+  park               VARCHAR(200),
+  difficulty         VARCHAR(20),
+  length_m           INTEGER,
+  est_duration_min   INTEGER,
+  trail_type         VARCHAR(30),
+  status             VARCHAR(30) NOT NULL DEFAULT 'open',
+  closure_reason     TEXT,
+  closure_from       DATE,
+  closure_to         DATE,
+  alternative_note   TEXT,
+  closure_source_url TEXT,
+  closure_last_verified DATE,
+  trailhead_lat      DOUBLE PRECISION,
+  trailhead_lng      DOUBLE PRECISION,
+  geometry           JSONB NOT NULL,
+  source             VARCHAR(20) NOT NULL,
+  source_url         TEXT,
+  last_verified      DATE
+);
