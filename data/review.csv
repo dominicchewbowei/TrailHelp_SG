@@ -12,7 +12,7 @@ yes,cnr,Lower Peirce Dam,cnr-lower-peirce-dam,1,1,359,358,1,point_to_point,337,1
 yes,cnr,Munia Trail,cnr-munia-trail,1,1,431,429,2,point_to_point,305,1.368480,103.780684,1.371089,103.781539,easy,6,
 yes,cnr,MNT Route 1,cnr-mnt-route-1,1,1,2971,2963,8,loop,2,1.350384,103.831173,1.350401,103.831164,easy,45,
 yes,cnr,Summit Step,cnr-summit-step,1,1,161,161,0,point_to_point,157,1.353519,103.777319,1.354729,103.776584,easy,2,
-yes,cnr,Kruing Path,cnr-kruing-path,1,1,58,58,0,point_to_point,51,1.349891,103.778488,1.350326,103.778344,easy,1,
+yes,cnr,Kruing Path,cnr-kruing-path,1,1,58,58,0,point_to_point,51,1.349891,103.778488,1.350326,103.778344,easy,1,FRAGMENT: under 100 m - review
 yes,cnr,Nature Trail,cnr-nature-trail,1,2,1450,1447,3,point_to_point,150,1.373140,103.779971,1.371792,103.779914,easy,22,DISCONNECTED: 2 separate lines - review
 yes,cnr,MNT Route 2,cnr-mnt-route-2,2,3,4332,4325,7,point_to_point,1388,1.338127,103.817568,1.341383,103.829623,moderate,65,DISCONNECTED: 3 separate lines - review
 yes,cnr,Jering Trail,cnr-jering-trail,1,1,465,464,1,point_to_point,422,1.338333,103.817230,1.340968,103.819967,easy,7,
@@ -53,7 +53,7 @@ yes,cnr,MNT Route 3,cnr-mnt-route-3,1,2,6480,6464,16,point_to_point,2965,1.34573
 yes,cnr,Railway Corridor,cnr-railway-corridor,1,1,2084,2076,8,point_to_point,2070,1.357763,103.767623,1.342307,103.777996,easy,31,
 yes,cnr,Prunus Trail,cnr-prunus-trail,1,1,670,669,1,point_to_point,564,1.345707,103.836580,1.349091,103.832807,easy,10,
 yes,cnr,"Access Trail, TTW",cnr-access-trail-ttw,1,1,163,163,0,point_to_point,159,1.356375,103.814055,1.356553,103.812636,easy,2,
-yes,cnr,Bt Kallang Fence Link,cnr-bt-kallang-fence-link,1,1,79,79,0,point_to_point,74,1.356379,103.814058,1.356068,103.814647,easy,1,
+yes,cnr,Bt Kallang Fence Link,cnr-bt-kallang-fence-link,1,1,79,79,0,point_to_point,74,1.356379,103.814058,1.356068,103.814647,easy,1,FRAGMENT: under 100 m - review
 yes,cnr,Bt Kalang Access Rd,cnr-bt-kalang-access-rd,1,1,330,330,0,point_to_point,276,1.356067,103.814645,1.357360,103.816766,easy,5,
 yes,cnr,Venus Link,cnr-venus-link,2,3,1086,1084,2,point_to_point,687,1.357037,103.818331,1.359923,103.823796,easy,16,DISCONNECTED: 3 separate lines - review
 yes,cnr,MacRitchie Nature Trail,cnr-macritchie-nature-trail,1,1,3080,3074,6,point_to_point,2394,1.357037,103.818331,1.345619,103.836592,moderate,46,
@@ -78,7 +78,7 @@ yes,cnr,LP Resr Pk Track,cnr-lp-resr-pk-track,1,5,387,387,0,point_to_point,44,1.
 yes,cnr,Route 4,cnr-route-4,1,1,2879,2865,14,point_to_point,839,1.348421,103.776929,1.355881,103.775820,easy,43,
 yes,cnr,Oncospermum Trail,cnr-oncospermum-trail,1,1,231,230,1,point_to_point,200,1.372372,103.824054,1.373827,103.825116,easy,3,
 yes,cnr,MNT Route 6,cnr-mnt-route-6,1,3,4596,4583,13,point_to_point,917,1.356439,103.814076,1.360619,103.821184,moderate,69,DISCONNECTED: 3 separate lines - review
-yes,cnr,Lower Peirce Resr Pk Trail,cnr-lower-peirce-resr-pk-trail,1,1,35,35,0,loop,35,1.371493,103.824855,1.371332,103.825129,easy,1,
+yes,cnr,Lower Peirce Resr Pk Trail,cnr-lower-peirce-resr-pk-trail,1,1,35,35,0,point_to_point,35,1.371493,103.824855,1.371332,103.825129,easy,1,FRAGMENT: under 100 m - review
 yes,cnr,Mandai PCN,cnr-mandai-pcn,1,1,1812,1805,7,point_to_point,1446,1.410596,103.778407,1.398073,103.774889,easy,27,
 yes,cnr,Dairy Farm Track,cnr-dairy-farm-track,1,2,911,911,0,point_to_point,427,1.363549,103.773446,1.363457,103.769605,easy,14,DISCONNECTED: 2 separate lines - review
 yes,cnr,LP Resr Park Boardwalk,cnr-lp-resr-park-boardwalk,1,1,137,137,0,point_to_point,132,1.372372,103.824054,1.371493,103.824855,easy,2,
@@ -115,8 +115,8 @@ yes,pcn,Canberra Sembawang Park Connector,pcn-canberra-sembawang-park-connector,
 yes,pcn,Woodlands Ave 12 PC,pcn-woodlands-ave-12-pc,21,3,3209,3196,13,point_to_point,818,1.437618,103.807761,1.444042,103.811345,moderate,48,DISCONNECTED: 3 separate lines - review
 yes,pcn,Pelton Canal Park Connector,pcn-pelton-canal-park-connector,12,1,2471,2467,4,point_to_point,2085,1.315680,103.870331,1.327393,103.884982,easy,37,
 yes,pcn,Bukit Batok West Park Connector,pcn-bukit-batok-west-park-connector,3,1,1009,1007,2,point_to_point,615,1.360001,103.746363,1.358164,103.751578,easy,15,
-yes,pcn,Esplanade Park,pcn-esplanade-park,1,1,89,89,0,point_to_point,89,1.288926,103.854887,1.288967,103.854085,easy,1,
-yes,pcn,Pang Sua PC (Woodlands Rd to Stagmont Ring),pcn-pang-sua-pc-woodlands-rd-to-stagmont-ring,1,1,5,5,0,loop,5,1.379446,103.760323,1.379423,103.760285,easy,0,
+yes,pcn,Esplanade Park,pcn-esplanade-park,1,1,89,89,0,point_to_point,89,1.288926,103.854887,1.288967,103.854085,easy,1,FRAGMENT: under 100 m - review
+yes,pcn,Pang Sua PC (Woodlands Rd to Stagmont Ring),pcn-pang-sua-pc-woodlands-rd-to-stagmont-ring,1,1,5,5,0,point_to_point,5,1.379446,103.760323,1.379423,103.760285,easy,0,FRAGMENT: under 100 m - review
 yes,pcn,Ang Mo Kio Ave 5 Park Connector,pcn-ang-mo-kio-ave-5-park-connector,2,1,3674,3674,0,point_to_point,3562,1.379147,103.876389,1.377174,103.844405,moderate,55,
 yes,pcn,West Coast Park 1,pcn-west-coast-park-1,1,1,1737,1736,1,point_to_point,432,1.291705,103.766519,1.289816,103.769911,easy,26,
 yes,pcn,Woodlands Street 13 Park Connector,pcn-woodlands-street-13-park-connector,24,1,1546,1544,2,point_to_point,1217,1.437100,103.771538,1.434547,103.782182,easy,23,
@@ -148,7 +148,7 @@ yes,pcn,Alexandra Canal Linear Park,pcn-alexandra-canal-linear-park,7,3,1372,137
 yes,pcn,Singapore River RIR,pcn-singapore-river-rir,13,2,2636,2633,3,point_to_point,2292,1.288967,103.854085,1.292244,103.833727,easy,40,DISCONNECTED: 2 separate lines - review
 yes,pcn,Pasir Ris PC,pcn-pasir-ris-pc,1,1,2175,2170,5,point_to_point,1790,1.378081,103.955891,1.366076,103.966616,easy,33,
 yes,pcn,Stagmont PC,pcn-stagmont-pc,1,1,488,488,0,point_to_point,479,1.388872,103.748869,1.388736,103.753178,easy,7,
-yes,pcn,Jurong West PC,pcn-jurong-west-pc,1,1,23,23,0,loop,23,1.337404,103.696888,1.337378,103.696682,easy,0,
+yes,pcn,Jurong West PC,pcn-jurong-west-pc,1,1,23,23,0,point_to_point,23,1.337404,103.696888,1.337378,103.696682,easy,0,FRAGMENT: under 100 m - review
 yes,pcn,Jurong West Park Connector,pcn-jurong-west-park-connector,3,8,2293,2289,4,point_to_point,22,1.339832,103.697892,1.339886,103.698086,easy,34,DISCONNECTED: 8 separate lines - review
 yes,pcn,Bukit Panjang PC (Woodlands Road - KJE),pcn-bukit-panjang-pc-woodlands-road-kje,3,1,941,939,2,point_to_point,928,1.380026,103.761550,1.386716,103.756562,easy,14,
 yes,pcn,Ulu Pandan PC,pcn-ulu-pandan-pc,16,23,9295,9275,20,point_to_point,2723,1.328898,103.749594,1.318223,103.771641,hard,139,DISCONNECTED: 23 separate lines - review
@@ -181,7 +181,7 @@ yes,pcn,Buangkok Park Connector,pcn-buangkok-park-connector,2,1,1562,1561,1,poin
 yes,pcn,West Coast Park 2,pcn-west-coast-park-2,1,1,750,748,2,point_to_point,660,1.296857,103.763563,1.291705,103.766519,easy,11,
 yes,pcn,Lorong Halus PC,pcn-lorong-halus-pc,1,2,3243,3239,4,point_to_point,1869,1.383616,103.936110,1.399211,103.929839,moderate,49,DISCONNECTED: 2 separate lines - review
 yes,pcn,Gardens by the Bay East,pcn-gardens-by-the-bay-east,1,1,1576,1570,6,point_to_point,1543,1.294083,103.866502,1.282238,103.873735,easy,24,
-yes,pcn,Marina Bay Sands,pcn-marina-bay-sands,1,1,75,74,1,point_to_point,66,1.286380,103.860575,1.285791,103.860661,easy,1,
+yes,pcn,Marina Bay Sands,pcn-marina-bay-sands,1,1,75,74,1,point_to_point,66,1.286380,103.860575,1.285791,103.860661,easy,1,FRAGMENT: under 100 m - review
 yes,pcn,Youth Olympic Park,pcn-youth-olympic-park,1,1,104,104,0,point_to_point,97,1.288485,103.860752,1.288658,103.859894,easy,2,
 yes,pcn,Sengkang Riverside Park 2,pcn-sengkang-riverside-park-2,1,1,1940,1936,4,point_to_point,274,1.395959,103.884468,1.398348,103.885087,easy,29,
 yes,pcn,Lornie Park Connector,pcn-lornie-park-connector,1,1,1703,1702,1,point_to_point,1487,1.335516,103.818252,1.340817,103.830537,easy,26,
@@ -190,7 +190,7 @@ yes,pcn,Marina Barrage,pcn-marina-barrage,1,1,579,578,1,point_to_point,433,1.282
 yes,pcn,The Float at Marina Bay,pcn-the-float-at-marina-bay,1,1,258,258,0,point_to_point,256,1.288658,103.859894,1.288827,103.857594,easy,4,
 yes,pcn,Sg Lanchar PC,pcn-sg-lanchar-pc,1,1,664,663,1,point_to_point,637,1.339431,103.716595,1.342735,103.721279,easy,10,
 yes,pcn,Hillview PC,pcn-hillview-pc,1,1,1786,1780,6,point_to_point,1542,1.351738,103.760139,1.363286,103.767813,easy,27,
-yes,pcn,Choa Chu Kang PC (KJE - Brickland Rd),pcn-choa-chu-kang-pc-kje-brickland-rd,2,2,34,34,0,point_to_point,135,1.384502,103.745343,1.384911,103.746484,easy,1,DISCONNECTED: 2 separate lines - review
+yes,pcn,Choa Chu Kang PC (KJE - Brickland Rd),pcn-choa-chu-kang-pc-kje-brickland-rd,2,2,34,34,0,point_to_point,135,1.384502,103.745343,1.384911,103.746484,easy,1,DISCONNECTED: 2 separate lines - review; FRAGMENT: under 100 m - review
 yes,pcn,Bukit Batok East Park Connector,pcn-bukit-batok-east-park-connector,2,1,1545,1542,3,point_to_point,1190,1.351733,103.760131,1.358164,103.751578,easy,23,
 yes,pcn,Punggol Promenade Riverside Walk,pcn-punggol-promenade-riverside-walk,1,1,938,936,2,point_to_point,934,1.390819,103.915876,1.397037,103.921525,easy,14,
 yes,pcn,Punggol Waterway,pcn-punggol-waterway,14,7,10636,10613,23,point_to_point,646,1.404576,103.921352,1.408474,103.917044,hard,160,DISCONNECTED: 7 separate lines - review

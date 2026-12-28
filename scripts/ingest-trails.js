@@ -16,6 +16,9 @@ const RAW = path.join(ROOT, 'data', 'raw');
 // - est_duration_min: walking at 4 km/h  =>  minutes = length_m * 0.015
 // - segments are MERGED first (endpoints within 2 m are joined), then:
 //   loop = one continuous merged line whose start and end are within 50 m
+//   AND whose length is more than twice that distance (rules out straight
+//   segments that merely start and end close together)
+// - trails under 100 m are flagged FRAGMENT in review.csv (not dropped)
 // - blank trail names are EXCLUDED from the seed and logged in review.csv
 
 const SOURCES = [
@@ -138,8 +141,14 @@ for (const src of SOURCES) {
     const lastMerged = mergedLines[mergedLines.length - 1];
     const endPoint = lastMerged[lastMerged.length - 1];
     const startEndDist = distM(startPoint, endPoint);
-    const trailType = isSingle && startEndDist < 50 ? 'loop' : 'point_to_point';
-    const notes = isSingle ? '' : `DISCONNECTED: ${mergedLines.length} separate lines - review`;
+    // loop requires a continuous line that returns near its start AND is
+    // longer than twice that distance (rules out straight short segments)
+    const isLoop = isSingle && startEndDist < 50 && lengthM > 2 * startEndDist;
+    const trailType = isLoop ? 'loop' : 'point_to_point';
+    const notes = [];
+    if (!isSingle) notes.push(`DISCONNECTED: ${mergedLines.length} separate lines - review`);
+    if (lengthM < 100) notes.push('FRAGMENT: under 100 m - review');
+    const notesText = notes.join('; ');
     const slug = `${src.source}-${slugify(name)}`;
     const geometry = isSingle
       ? turf.lineString(mergedLines[0]).geometry
@@ -179,7 +188,7 @@ for (const src of SOURCES) {
       end_lng: endPoint[0].toFixed(6),
       difficulty: trail.difficulty,
       est_duration_min: trail.est_duration_min,
-      notes,
+      notes: notesText,
     });
   }
 
