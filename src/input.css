@@ -1,0 +1,11 @@
+/* Tailwind entry point. The CLI compiles this into public/styles.css,
+   which index.html links to.
+
+   Commands (also defined as npm scripts in package.json):
+     npx tailwindcss -i ./src/input.css -o ./public/styles.css --minify
+     npm run build:css   -> one-off minified build
+     npm run watch:css   -> auto-rebuild on file changes (development)
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

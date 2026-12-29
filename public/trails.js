@@ -1,4 +1,5 @@
 // Minimal trails UI for local dev and GitHub Pages (action plan deliverable 4).
+// Styled with Tailwind utility classes (see tailwind.config.js for brand colors).
 // API base auto-switches: localhost during local dev, Vercel in production.
 const API_BASE =
   location.hostname === 'localhost' || location.hostname === '127.0.0.1'
@@ -21,13 +22,16 @@ async function loadTrails() {
     // with data coming from the API.
     for (const trail of trails) {
       const li = document.createElement('li');
-      li.className = 'trail-card';
+      li.className =
+        'bg-white border border-gray-200 border-l-4 border-l-accent rounded-md p-4 cursor-pointer hover:bg-gray-50';
 
       const name = document.createElement('h3');
+      name.className = 'text-forest font-semibold text-lg mb-1';
       name.textContent = trail.name;
       li.appendChild(name);
 
       const meta = document.createElement('p');
+      meta.className = 'text-gray-500 text-sm';
       meta.textContent = `${trail.park} · ${(trail.length_m / 1000).toFixed(1)} km · ${trail.difficulty} · ${trail.trail_type}`;
       li.appendChild(meta);
 
@@ -61,8 +65,10 @@ async function showDetail(slug) {
   ];
   for (const [label, value] of rows) {
     const dt = document.createElement('dt');
+    dt.className = 'font-medium text-gray-700';
     dt.textContent = label;
     const dd = document.createElement('dd');
+    dd.className = 'text-gray-600';
     dd.textContent = value;
     info.append(dt, dd);
   }
