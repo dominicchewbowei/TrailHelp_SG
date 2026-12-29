@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrailHelp SG — Trails</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>TrailHelp SG</h1>
+      <p class="tagline">Find it. Hike it. Badge it.</p>
+    </header>
+    <main>
+      <section id="trail-list-section">
+        <h2>Trails</h2>
+        <p id="status">Loading trails…</p>
+        <ul id="trail-list" class="trail-list"></ul>
+      </section>
+      <section id="trail-detail" hidden>
+        <h2 id="detail-name"></h2>
+        <dl id="detail-info"></dl>
+        <button id="back-button" type="button">Back to list</button>
+      </section>
+    </main>
+    <script src="trails.js"></script>
+  </body>
+</html>

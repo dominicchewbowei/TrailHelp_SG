@@ -1,0 +1,85 @@
+/* TrailHelp SG minimal styles - forest green + orange palette from the plan. */
+:root {
+  --green: #1e5b3a;
+  --orange: #f2872b;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  margin: 0;
+  background: #f6f8f6;
+  color: #222;
+}
+
+header {
+  background: var(--green);
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: #ffe0c2;
+}
+
+main {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.trail-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trail-card {
+  background: #fff;
+  border: 1px solid #dde5de;
+  border-left: 4px solid var(--orange);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.trail-card:hover {
+  background: #f0f7f0;
+}
+
+.trail-card h3 {
+  margin: 0 0 0.25rem;
+  color: var(--green);
+}
+
+.trail-card p {
+  margin: 0;
+  color: #555;
+}
+
+#trail-detail {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+#detail-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+#back-button {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
