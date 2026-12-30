@@ -2,7 +2,9 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
-const sql = require('./db');
+// Previous synchronous import (kept for reference):
+// const sql = require('./db');
+const { getSql } = require('./db');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -44,6 +46,8 @@ app.get('/health', (req, res) => {
 // List trails (lightweight: no geometry, so the list stays small).
 app.get('/api/trails', async (req, res) => {
   try {
+    // Load postgres@4 lazily; dynamic import() is asynchronous.
+    const sql = await getSql();
     const trails = await sql`
       SELECT id, slug, name, park, difficulty, length_m, est_duration_min,
              trail_type, status, trailhead_lat, trailhead_lng, source
@@ -62,6 +66,8 @@ app.get('/api/trails', async (req, res) => {
 // (never string-built SQL) - this prevents SQL injection.
 app.get('/api/trails/:slug', async (req, res) => {
   try {
+    // Load postgres@4 lazily; dynamic import() is asynchronous.
+    const sql = await getSql();
     const rows = await sql`
       SELECT id, slug, name, park, difficulty, length_m, est_duration_min,
              trail_type, status, trailhead_lat, trailhead_lng, geometry,
