@@ -2,30 +2,20 @@
 // Reads data/trails.seed.json (produced by scripts/ingest-trails.js) and inserts
 // all trails with parameterised queries. Safe to re-run: existing slugs are skipped.
 // Run db/trails.sql first to create the table.
-// Connection: .env PG* vars locally; DATABASE_URL can be used for Neon later.
+// Uses the shared getSql() helper, which loads postgres@4 with dynamic import().
 
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
-const postgresModule = require('postgres');
-// postgres.js 4.x is ESM ("type": "module"); require() returns a namespace
-// object, so the actual function is on .default
-const postgres = postgresModule.default || postgresModule;
+const { getSql } = require('../db');
 
 const ROOT = path.join(__dirname, '..');
 
-// Local Postgres from .env; DATABASE_URL (Neon) can be used instead later.
-const sql = process.env.DATABASE_URL
-  ? postgres(process.env.DATABASE_URL)
-  : postgres({
-      host: process.env.PGHOST || 'localhost',
-      port: Number(process.env.PGPORT || 5432),
-      user: process.env.PGUSER,
-      password: process.env.PGPASSWORD,
-      database: process.env.PGDATABASE,
-    });
+// getSql() is asynchronous, so the connection is initialized inside main().
+let sql;
 
 async function main() {
+  sql = await getSql();
   const seed = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'data', 'trails.seed.json'), 'utf8')
   );
@@ -60,4 +50,23 @@ main()
     console.error('Seed failed:', err.message);
     process.exitCode = 1;
   })
-  .finally(() => sql.end());
+  // Previous cleanup was: .finally(() => sql.end());
+  .finally(async () => {
+    if (sql) await sql.end();
+  });
+
+// Previous standalone require()-based connection (kept for reference):
+/*
+const postgresModule = require('postgres');
+const postgres = postgresModule.default || postgresModule;
+
+const sql = process.env.DATABASE_URL
+  ? postgres(process.env.DATABASE_URL)
+  : postgres({
+      host: process.env.PGHOST || 'localhost',
+      port: Number(process.env.PGPORT || 5432),
+      user: process.env.PGUSER,
+      password: process.env.PGPASSWORD,
+      database: process.env.PGDATABASE,
+    });
+*/
