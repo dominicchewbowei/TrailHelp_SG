@@ -4,7 +4,9 @@
   "description": "our pocket trail buddy for Singapore. Find a trail, dodge the rain, hike it, and collect badges along the way.",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch"
   },
   "repository": {
     "type": "git",
@@ -17,9 +19,14 @@
   },
   "homepage": "https://github.com/dominicchewbowei/TrailHelp_SG#readme",
   "dependencies": {
+    "@turf/turf": "^7.5.1",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
     "postgres": "^4.3.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
   }
 }

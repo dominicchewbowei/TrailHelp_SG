@@ -1,0 +1,68 @@
+# TrailHelp SG — Security and CORS
+
+> For architecture and project context, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Design decisions and security
+
+- **Architecture option A:** separated front end / API origins → CORS with an
+  origin allowlist (`http://localhost:5000`, `http://127.0.0.1:5000`;
+  GitHub Pages origin to be added at deploy time).
+- **Least-privilege DB role `api_user`** (DML only, no superuser); default
+  privileges cover future tables.
+- **Secrets only in `.env`** (gitignored); `DATABASE_URL` for Neon.
+- **Parameterised queries only**; generic error messages to clients, details
+  logged server-side; helmet security headers.
+- **Data pipeline:** blank trail names excluded and logged; fragments and
+  disconnected trails flagged in `review.csv` (cleanup deferred to later).
+
+## CORS usage by scenario
+
+CORS is configured on the **API** (`app.js`), not on the static files. What
+matters is the origin of the page vs the origin of the API:
+
+| Page served from | API served from | CORS needed? |
+|---|---|---|
+| `localhost:3000` (Express serving `public/`) | `localhost:3000` (same server) | No — same origin |
+| `localhost:5000` (separate static server) | `localhost:3000` | Yes — allowlist `http://localhost:5000` |
+| GitHub Pages | Vercel | Yes — allowlist `https://dominicchewbowei.github.io` |
+
+The GitHub Pages origin is currently commented out in `app.js`; add it before
+using that front end with the deployed API.
+
+Notes:
+
+- Loading HTML/CSS/JS via `<script>`/`<link>` tags doesn't need CORS; only
+  `fetch()`/XHR calls to the API do.
+- Simple requests send an `Origin` header and the API replies with
+  `Access-Control-Allow-Origin`; non-simple requests (e.g. an `Authorization`
+  header) first send an OPTIONS preflight.
+- CORS is not authentication: non-browser clients (curl/Postman) are
+  unaffected, and auth/CSRF protection are separate concerns.
+
+## CORS pros and cons
+
+### Pros
+
+- **Supports separate hosting:** GitHub Pages can call the Vercel API, and a
+  separate local static server can call the local API without changing the API.
+- **Origin allowlist:** only the configured browser origins receive
+  `Access-Control-Allow-Origin`; unrelated origins are not granted access by the
+  browser.
+- **Middleware handles preflights:** the `cors` package responds to OPTIONS
+  requests, so the API does not need a separate preflight route.
+- **Does not block tools:** curl, Postman, and server-to-server clients can
+  still call the API without a browser CORS check.
+
+### Cons
+
+- **Configuration can be tricky:** the allowlist must match the exact scheme,
+  host, and port (`localhost` vs `127.0.0.1`, HTTP vs HTTPS). A mismatch can
+  make the browser fail even when Postman succeeds.
+- **Preflight adds a request:** non-simple requests, such as those with an
+  `Authorization` header, require an extra OPTIONS round trip.
+- **It is not a complete security boundary:** CORS does not prevent curl,
+  Postman, or server-to-server requests, and it does not replace authentication,
+  authorization, CSRF protection, or input validation.
+- **Misconfiguration can be risky:** using `*` or reflecting arbitrary origins
+  would weaken the intended restriction, especially when credentials are
+  involved. Keep the allowlist explicit and narrow.

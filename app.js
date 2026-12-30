@@ -1,9 +1,20 @@
 require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
+const cors = require('cors');
+const sql = require('./db');
 
 const app = express();
 const port = process.env.PORT || 3000;
+
+// CORS: allow only specific origins to call the API from the browser.
+// Local static server (option A) uses :5000; add the GitHub Pages origin
+// here when deploying the front end to GitHub Pages.
+const allowedOrigins = [
+  'http://localhost:5000',
+  'http://127.0.0.1:5000',
+  // 'https://dominicchewbowei.github.io', // GitHub Pages (add when deploying)
+];
 
 // Security headers from helmet, using the strict defaults for now.
 // The front end will be hosted separately on GitHub Pages, so this CSP
@@ -11,6 +22,9 @@ const port = process.env.PORT || 3000;
 // later need Google Fonts (Inter) from this server, we'll add narrow
 // style-src/font-src exceptions here instead of loosening everything.
 app.use(helmet());
+
+// Apply CORS with the origin allowlist (also handles preflight OPTIONS).
+app.use(cors({ origin: allowedOrigins }));
 
 // Parse JSON request bodies, capped to guard against oversized payloads
 // (hike uploads with GPS points will need a larger limit later - plan 6.1).
@@ -25,6 +39,44 @@ app.get('/', (req, res) => {
 // service is alive. Keep it free of any database calls so it stays cheap.
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+// List trails (lightweight: no geometry, so the list stays small).
+app.get('/api/trails', async (req, res) => {
+  try {
+    const trails = await sql`
+      SELECT id, slug, name, park, difficulty, length_m, est_duration_min,
+             trail_type, status, trailhead_lat, trailhead_lng, source
+      FROM trails
+      ORDER BY name
+    `;
+    res.json(trails);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
+});
+
+// Trail detail by slug, including GeoJSON geometry for the map.
+// The slug comes from the URL, so it is passed as a query parameter
+// (never string-built SQL) - this prevents SQL injection.
+app.get('/api/trails/:slug', async (req, res) => {
+  try {
+    const rows = await sql`
+      SELECT id, slug, name, park, difficulty, length_m, est_duration_min,
+             trail_type, status, trailhead_lat, trailhead_lng, geometry,
+             source, source_url
+      FROM trails
+      WHERE slug = ${req.params.slug}
+    `;
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Trail not found' });
+    }
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
 });
 
 // Only start a local server when run directly (node app.js);
