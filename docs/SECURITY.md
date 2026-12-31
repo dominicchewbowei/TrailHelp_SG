@@ -15,6 +15,20 @@
 - **Data pipeline:** blank trail names excluded and logged; fragments and
   disconnected trails flagged in `review.csv` (cleanup deferred to later).
 
+## Token storage options
+
+| Option | Advantages | Disadvantages |
+|---|---|---|
+| **A. JWT in `Authorization` header** — in memory or `sessionStorage` | Fits the separate GitHub Pages and Vercel origins; avoids cookie/CSRF complexity. | In-memory storage is lost on refresh; `sessionStorage` persists but is readable by XSS. Requires strict CSP and safe DOM handling. Authorization headers trigger CORS preflight. |
+| **B. `httpOnly`, `Secure`, `SameSite=None` cookie** | JavaScript cannot read the token; supports persistent login. | Cross-site cookie behavior needs browser testing, and CSRF protection is required. |
+| **C. Same-origin Express front end and API** | Simplest same-origin cookie setup. | Conflicts with the GitHub Pages front-end deliverable unless the UI is also hosted or mirrored on Express. |
+
+**Confirmed decision:** Option A with an **in-memory JWT** for the current
+separate-origin architecture. The token will be sent in the `Authorization`
+header; refreshing logs the user out. Use strict CSP and safe DOM handling.
+If persistent login is required later, reconsider Option B with CSRF protection
+and browser testing.
+
 ## CORS usage by scenario
 
 CORS is configured on the **API** (`app.js`), not on the static files. What
