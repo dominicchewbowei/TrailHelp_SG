@@ -8,6 +8,8 @@
 const onboardingSteps = document.querySelectorAll('[data-onboarding-step]');
 const nextButton = document.getElementById('onboarding-next');
 const backButton = document.getElementById('onboarding-back');
+const a2NextButton = document.getElementById('onboarding-a2-next');
+const skipButtons = document.querySelectorAll('[data-onboarding-skip]');
 
 // Show only the requested onboarding step and hide the other steps.
 function showOnboardingStep(stepNumber) {
@@ -17,6 +19,11 @@ function showOnboardingStep(stepNumber) {
 }
 
 // A1 Next opens A2; A2 Back returns to A1.
-// A3–A5 controls remain disabled until those screens are implemented.
+// A2 Next and all Skip controls open A3.
+// A4/A5 account controls remain disabled until those screens are implemented.
 nextButton?.addEventListener('click', () => showOnboardingStep(2));
 backButton?.addEventListener('click', () => showOnboardingStep(1));
+a2NextButton?.addEventListener('click', () => showOnboardingStep(3));
+skipButtons.forEach(button => {
+  button.addEventListener('click', () => showOnboardingStep(3));
+});

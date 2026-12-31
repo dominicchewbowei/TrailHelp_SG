@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="bg-[#F4F7F2] font-sans text-[#13241A]">
-    <!-- Static A1/A2 review. Next and Back are wired; later controls remain disabled. -->
+    <!-- Static A1–A3 review. Next, Skip, and Back are wired; account controls remain disabled. -->
     <main class="min-h-screen px-6 py-6 sm:px-8 md:flex md:items-center md:justify-center">
       <section
         id="onboarding-step-1"
@@ -19,7 +19,7 @@
       >
         <!-- Mobile Skip; desktop Skip is beside Next in the content panel. -->
         <div class="flex justify-end px-6 pt-6 md:hidden">
-          <button type="button" disabled class="font-semibold text-forest">
+          <button type="button" data-onboarding-skip class="font-semibold text-forest">
             Skip
           </button>
         </div>
@@ -74,7 +74,7 @@
                 </button>
                 <button
                   type="button"
-                  disabled
+                  data-onboarding-skip
                   class="hidden font-semibold text-forest md:inline-block"
                 >
                   Skip
@@ -101,7 +101,7 @@
         hidden
       >
         <div class="flex justify-end px-6 pt-6 md:hidden">
-          <button type="button" disabled class="font-semibold text-forest">
+          <button type="button" data-onboarding-skip class="font-semibold text-forest">
             Skip
           </button>
         </div>
@@ -168,14 +168,101 @@
               </div>
               <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <button
+                  id="onboarding-a2-next"
                   type="button"
-                  disabled
                   class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white sm:w-auto"
                 >
                   Next
                 </button>
                 <button id="onboarding-back" type="button" class="font-semibold text-forest">
                   Back
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A3 is hidden until a Next or Skip control opens it. -->
+      <section
+        id="onboarding-step-3"
+        data-onboarding-step="3"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a3-title"
+        hidden
+      >
+        <div class="flex justify-end px-6 pt-6 md:hidden">
+          <button type="button" disabled class="font-semibold text-forest">
+            Skip
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="px-6 pb-6 pt-4 md:p-6 md:pt-6">
+            <!-- Static map illustration from the A3 wireframe; no live map yet. -->
+            <svg
+              class="h-80 w-full rounded-2xl md:h-96"
+              viewBox="0 0 984 1100"
+              role="img"
+              aria-labelledby="onboarding-a3-map-title"
+            >
+              <title id="onboarding-a3-map-title">A hiking route ending at a trail badge</title>
+              <defs>
+                <clipPath id="onboarding-a3-map-clip">
+                  <rect width="984" height="1100" rx="60" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#onboarding-a3-map-clip)">
+                <rect width="984" height="1100" fill="#D3E6D8" />
+                <polygon points="146,358 638,297 933,489 884,880 441,1011 107,793" fill="#B9D9C3" />
+                <ellipse cx="835" cy="1011" rx="118" ry="35" fill="#BFDDEB" />
+                <polyline points="48,489 540,558 1032,445" fill="none" stroke="#FFFFFF" stroke-width="15" />
+                <polyline points="736,228 589,750 687,1098" fill="none" stroke="#FFFFFF" stroke-width="15" />
+                <polyline points="166,993 264,854 225,715 382,628 540,680 658,541 815,489 913,349" fill="none" stroke="#FFFFFF" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="166,993 264,854 225,715 382,628 540,680 658,541 815,489 913,349" fill="none" stroke="#1E5B3A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 18" />
+                <polyline points="166,993 264,854 225,715 382,628 540,680 604,603" fill="none" stroke="#F2872B" stroke-width="18" stroke-linecap="round" />
+                <circle cx="166" cy="993" r="33" fill="#1E5B3A" stroke="#FFFFFF" stroke-width="7" />
+                <text x="166" y="1005" font-size="33" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text>
+                <circle cx="913" cy="349" r="33" fill="#13241A" stroke="#FFFFFF" stroke-width="7" />
+                <text x="913" y="361" font-size="33" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text>
+                <circle cx="604" cy="603" r="51" fill="#2F6BFF" fill-opacity=".25" />
+                <circle cx="604" cy="603" r="24" fill="#2F6BFF" stroke="#FFFFFF" stroke-width="7" />
+                <circle cx="894" cy="990" r="78" fill="#DCEBDD" stroke="#1E5B3A" stroke-width="7" />
+                <circle cx="894" cy="990" r="57" fill="none" stroke="#1E5B3A" stroke-width="3" />
+                <text x="894" y="1015" font-size="70" font-weight="700" fill="#1E5B3A" text-anchor="middle">D</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex flex-col px-6 pb-8 md:p-8">
+            <p class="mb-4 hidden text-sm font-semibold text-forest md:block">Step 3 of 3</p>
+            <h2 id="onboarding-a3-title" class="text-4xl font-bold leading-tight">
+              Hike the route,<br />earn the badge
+            </h2>
+            <p class="mt-4 text-[#566A5E]">
+              Finish the whole route to unlock a badge saved to your account.
+            </p>
+            <div class="mt-6 flex items-start gap-3 rounded-2xl border border-[#CCDACF] p-4">
+              <svg class="h-8 w-8 shrink-0 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              <p class="text-sm">
+                <span class="font-semibold">We ask for location only</span><br />
+                <span class="text-[#566A5E]">when you start hiking.</span>
+              </p>
+            </div>
+            <div class="mt-auto pt-8">
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-5 rounded-full bg-forest"></span>
+              </div>
+              <div class="mt-6 grid gap-3">
+                <button type="button" disabled class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+                  Create account
+                </button>
+                <button type="button" disabled class="w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
+                  Log in
                 </button>
               </div>
             </div>
