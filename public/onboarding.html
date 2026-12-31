@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="bg-[#F4F7F2] font-sans text-[#13241A]">
-    <!-- Static A1–A3 review. Next, Skip, and Back are wired; account controls remain disabled. -->
+    <!-- Static A1–A5 review. Navigation is wired; authentication remains disabled. -->
     <main class="min-h-screen px-6 py-6 sm:px-8 md:flex md:items-center md:justify-center">
       <section
         id="onboarding-step-1"
@@ -82,7 +82,7 @@
               </div>
               <button
                 type="button"
-                disabled
+                data-onboarding-go="5"
                 class="mt-4 w-full font-semibold text-forest"
               >
                 I already have an account
@@ -258,14 +258,160 @@
                 <span class="h-2 w-5 rounded-full bg-forest"></span>
               </div>
               <div class="mt-6 grid gap-3">
-                <button type="button" disabled class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+                <button type="button" data-onboarding-go="4" class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
                   Create account
                 </button>
-                <button type="button" disabled class="w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
+                <button type="button" data-onboarding-go="5" class="w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
                   Log in
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A4 static create-account form; authentication is not implemented. -->
+      <section
+        id="onboarding-step-4"
+        data-onboarding-step="4"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a4-title"
+        hidden
+      >
+        <div class="px-6 pt-6">
+          <button type="button" data-onboarding-go="3" class="font-semibold text-forest" aria-label="Back to onboarding">
+            ←
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="hidden px-6 pb-6 pt-4 md:block md:p-6">
+            <svg class="h-80 w-full rounded-2xl" viewBox="0 0 984 960" aria-hidden="true">
+              <rect width="984" height="960" rx="60" fill="#DCEBDD" />
+              <circle cx="855" cy="420" r="77" fill="#F2872B" />
+              <polygon points="0,960 246,480 443,720 689,288 984,672 984,960" fill="#4C9A6A" />
+              <polygon points="0,960 295,748 590,864 984,720 984,960" fill="#1E5B3A" />
+            </svg>
+          </div>
+          <div class="px-6 pb-8 md:p-8">
+            <h2 id="onboarding-a4-title" class="text-3xl font-bold">Create your account</h2>
+            <p class="mt-2 text-[#566A5E]">Save badges and hikes to your account.</p>
+            <form class="mt-6 grid gap-4" data-static-auth-form>
+              <div>
+                <label for="a4-username" class="font-semibold">Username</label>
+                <input
+                  id="a4-username"
+                  name="username"
+                  type="text"
+                  placeholder="Choose a username"
+                  autocomplete="username"
+                  class="mt-2 w-full rounded-2xl border border-[#CCDACF] p-3"
+                />
+                <p class="mt-2 text-sm text-[#566A5E]">Letters, numbers and underscores, 3 to 20.</p>
+              </div>
+              <div>
+                <label for="a4-password" class="font-semibold">Password</label>
+                <div class="relative">
+                  <input
+                    id="a4-password"
+                    name="password"
+                    type="password"
+                    placeholder="At least 10 characters"
+                    autocomplete="new-password"
+                    class="mt-2 w-full rounded-2xl border border-forest p-3 pr-16"
+                  />
+                  <button type="button" disabled class="absolute right-3 top-4 text-sm font-semibold text-forest">
+                    Show
+                  </button>
+                </div>
+                <!-- Static strength example only; no password validation yet. -->
+                <div class="mt-3 flex items-center gap-2" aria-hidden="true">
+                  <span class="h-1.5 w-12 rounded-full bg-accent"></span>
+                  <span class="h-1.5 w-12 rounded-full bg-accent"></span>
+                  <span class="h-1.5 w-12 rounded-full bg-[#CCDACF]"></span>
+                  <span class="h-1.5 w-12 rounded-full bg-[#CCDACF]"></span>
+                  <span class="ml-auto text-sm font-semibold">Fair</span>
+                </div>
+                <p class="mt-2 text-sm text-[#566A5E]">At least 10 characters. A passphrase works well.</p>
+              </div>
+              <div class="rounded-2xl border border-accent bg-[#FFF0DA] p-4 text-sm">
+                <strong>i</strong> We don't collect your email, so a lost password can't be reset. A password manager helps.
+              </div>
+              <button type="button" disabled class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+                Create account
+              </button>
+            </form>
+            <button type="button" data-onboarding-go="5" class="mt-4 w-full font-semibold text-forest">
+              Already have an account? Log in
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- A5 static log-in form; authentication is not implemented. -->
+      <section
+        id="onboarding-step-5"
+        data-onboarding-step="5"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a5-title"
+        hidden
+      >
+        <div class="px-6 pt-6">
+          <button type="button" data-onboarding-go="3" class="font-semibold text-forest" aria-label="Back to onboarding">
+            ←
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="hidden px-6 pb-6 pt-4 md:block md:p-6">
+            <svg class="h-80 w-full rounded-2xl" viewBox="0 0 984 960" aria-hidden="true">
+              <rect width="984" height="960" rx="60" fill="#DCEBDD" />
+              <circle cx="855" cy="420" r="77" fill="#F2872B" />
+              <polygon points="0,960 246,480 443,720 689,288 984,672 984,960" fill="#4C9A6A" />
+              <polygon points="0,960 295,748 590,864 984,720 984,960" fill="#1E5B3A" />
+            </svg>
+          </div>
+          <div class="px-6 pb-8 md:p-8">
+            <div class="mb-6 flex items-center gap-3 md:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-bold text-white">T</span>
+              <span class="text-lg font-bold">TrailHelp SG</span>
+            </div>
+            <h2 id="onboarding-a5-title" class="text-3xl font-bold">Welcome back</h2>
+            <p class="mt-2 text-[#566A5E]">Log in to see your badges and hikes.</p>
+            <form class="mt-6 grid gap-4" data-static-auth-form>
+              <div>
+                <label for="a5-username" class="font-semibold">Username</label>
+                <input
+                  id="a5-username"
+                  name="username"
+                  type="text"
+                  placeholder="Your username"
+                  autocomplete="username"
+                  class="mt-2 w-full rounded-2xl border border-[#CCDACF] p-3"
+                />
+              </div>
+              <div>
+                <label for="a5-password" class="font-semibold">Password</label>
+                <div class="relative">
+                  <input
+                    id="a5-password"
+                    name="password"
+                    type="password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                    class="mt-2 w-full rounded-2xl border border-[#CCDACF] p-3 pr-16"
+                  />
+                  <button type="button" disabled class="absolute right-3 top-4 text-sm font-semibold text-forest">
+                    Show
+                  </button>
+                </div>
+              </div>
+              <button type="button" disabled class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+                Log in
+              </button>
+            </form>
+            <p class="mt-4 text-center text-[#566A5E]">New here?</p>
+            <button type="button" data-onboarding-go="4" class="mt-3 w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
+              Create account
+            </button>
           </div>
         </div>
       </section>
