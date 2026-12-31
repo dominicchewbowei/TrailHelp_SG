@@ -15,7 +15,7 @@ const port = process.env.PORT || 3000;
 const allowedOrigins = [
   'http://localhost:5000',
   'http://127.0.0.1:5000',
-  // 'https://dominicchewbowei.github.io', // GitHub Pages (add when deploying)
+  'https://dominicchewbowei.github.io', // GitHub Pages (add when deploying)
 ];
 
 // Security headers from helmet, using the strict defaults for now.
