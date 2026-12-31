@@ -34,6 +34,9 @@ if (trailMap) {
   }).addTo(trailMap);
 }
 
+// Keep the selected route so choosing another trail replaces the previous route.
+let selectedRouteLayer = null;
+
 // Populate a filter dropdown with unique values from the API response.
 // The HTML already contains the "All" option with an empty value.
 function populateFilterOptions(filterEl, values) {
@@ -140,6 +143,21 @@ async function showDetail(slug) {
     return;
   }
   const trail = await res.json();
+
+  // Draw the selected trail's GeoJSON and zoom the map to its bounds.
+  // Remove the previous route first so selections do not stack on the map.
+  if (trailMap) {
+    if (selectedRouteLayer) {
+      trailMap.removeLayer(selectedRouteLayer);
+      selectedRouteLayer = null;
+    }
+
+    if (trail.geometry) {
+      selectedRouteLayer = L.geoJSON(trail.geometry).addTo(trailMap);
+      trailMap.fitBounds(selectedRouteLayer.getBounds());
+    }
+  }
+
   document.getElementById('detail-name').textContent = trail.name;
   const info = document.getElementById('detail-info');
   info.replaceChildren();
