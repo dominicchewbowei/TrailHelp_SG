@@ -7,6 +7,8 @@
     <!-- styles.css is compiled Tailwind output. Rebuild with: npm run build:css
          (or npm run watch:css to auto-rebuild on changes). See src/input.css. -->
     <link rel="stylesheet" href="styles.css" />
+    <!-- Leaflet CSS is served locally; see docs/SETUP.md for install/copy steps. -->
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   </head>
   <body class="bg-gray-50 text-gray-900 font-sans">
     <header class="bg-forest text-white px-6 py-4">
@@ -52,6 +54,8 @@
         </button>
       </section>
     </main>
+    <!-- Load Leaflet before trails.js so map code can use the global L object. -->
+    <script src="vendor/leaflet/leaflet.js"></script>
     <script src="trails.js"></script>
   </body>
 </html>

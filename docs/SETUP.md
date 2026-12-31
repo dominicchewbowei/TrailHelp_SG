@@ -27,7 +27,25 @@ All major steps to reproduce the running app locally, in order:
 npm install
 ```
 
-(Installs express, helmet, dotenv, postgres, @turf/turf, cors, tailwindcss, etc.)
+(Installs express, helmet, dotenv, postgres, @turf/turf, cors, leaflet,
+tailwindcss, etc.)
+
+### Leaflet map assets
+
+The map uses local Leaflet files rather than a runtime CDN. Leaflet is declared
+in `package.json`, so the `npm install` command above installs it. After the
+install, copy the complete Leaflet distribution, including its marker images,
+into the static UI folder:
+
+```powershell
+New-Item -ItemType Directory -Force public/vendor/leaflet
+Copy-Item -Path node_modules/leaflet/dist/* -Destination public/vendor/leaflet -Recurse
+```
+
+`index.html` loads `vendor/leaflet/leaflet.css` and
+`vendor/leaflet/leaflet.js`. Run these commands from the repository root before
+starting the static server or testing the map. The npm install also updates
+`package-lock.json`.
 
 ## 3. Database schema and role
 
