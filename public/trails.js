@@ -49,7 +49,7 @@ const trailheadMarkerLayer = trailMap
 function resetMapToOverview() {
   if (!trailMap) return;
 
-  // Keep the selected route visible; only the map view is reset.
+  // Only the map view is reset; route visibility is handled separately.
   trailMap.setView([1.3521, 103.8198], 11);
 }
 
@@ -135,6 +135,8 @@ function applyFilters() {
     return matchesDifficulty && matchesType;
   });
 
+  // Previous filter handling, kept for reference:
+  /*
   // Remove the selected route when its trail is excluded by the current filters.
   if (
     selectedTrailSlug &&
@@ -151,6 +153,33 @@ function applyFilters() {
 
   // Reset the map overview whenever either filter changes.
   resetMapToOverview();
+  */
+
+  // Show or hide the selected route according to the current filtered list.
+  if (trailMap && selectedTrailSlug && selectedRouteLayer) {
+    const routeIsIncluded = filteredTrails.some(
+      trail => trail.slug === selectedTrailSlug
+    );
+
+    if (routeIsIncluded) {
+      // Re-add the route if an earlier filter hid it.
+      if (!trailMap.hasLayer(selectedRouteLayer)) {
+        selectedRouteLayer.addTo(trailMap);
+      }
+      trailMap.fitBounds(selectedRouteLayer.getBounds());
+    } else {
+      // Hide the route but retain it for a later filter change.
+      if (trailMap.hasLayer(selectedRouteLayer)) {
+        trailMap.removeLayer(selectedRouteLayer);
+      }
+      resetMapToOverview();
+    }
+  } else {
+    // With no selected route, filters return the map to its overview.
+    resetMapToOverview();
+  }
+
+  renderTrails(filteredTrails);
 }
 
 // Load and render the trail list from the API.
@@ -249,8 +278,12 @@ document.getElementById('back-button').addEventListener('click', () => {
   detailEl.hidden = true;
   listSection.hidden = false;
 
+  // Back to list leaves the map view and selected route unchanged.
+  /*
+  // Previous behavior, kept for reference:
   // Return to the original map overview when leaving the detail view.
   resetMapToOverview();
+  */
 });
 
 // Re-render the list whenever either filter changes.
