@@ -28,7 +28,12 @@ npm install
 ```
 
 (Installs express, helmet, dotenv, postgres, @turf/turf, cors, leaflet,
-tailwindcss, etc.)
+bcryptjs, express-rate-limit, tailwindcss, etc.)
+
+Authentication registration uses `bcryptjs` (the bcrypt implementation used by
+this project) for password hashing and `express-rate-limit` for registration
+rate limiting. Both are local npm dependencies; run `npm install` from the
+repository root rather than installing them globally.
 
 ### Leaflet map assets
 
