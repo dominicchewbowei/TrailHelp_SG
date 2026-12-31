@@ -3,9 +3,8 @@
 Walkthrough for deploying the TrailHelp SG Express API to **Vercel** with a
 **Neon** PostgreSQL database, and testing it end to end.
 
-> Current project note: the local API and UI flow has been tested, and the Vercel
-> `/health` endpoint was verified earlier. The production Neon schema, seed data,
-> and `/api/trails` flow still need to be configured and verified.
+> Current project note: the local API and UI flow has been tested. Neon schema
+> creation and seeding are in progress; `/api/trails` still needs to be verified.
 >
 > Before deploying, make sure the branch connected to Vercel contains the latest
 > `app.js`, `db.js`, `vercel.json`, and trail API commits. A successful health check
@@ -58,6 +57,63 @@ Walkthrough for deploying the TrailHelp SG Express API to **Vercel** with a
 
    On a fresh database, the seed should insert **248 trails**. Running it again should
    skip existing slugs rather than duplicate them.
+
+### Neon role and grant checklist
+
+Use `neondb_owner` for DDL and `api_user` for application queries and seeding.
+If `api_user` does not exist, create it with a strong password first.
+
+Run the following as `neondb_owner` in the `neondb` database. Replace `neondb`
+if your database has a different name:
+
+```sql
+GRANT CONNECT ON DATABASE neondb TO api_user;
+GRANT USAGE ON SCHEMA public TO api_user;
+
+-- Required for tables and sequences that already exist:
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO api_user;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO api_user;
+
+-- Required for future tables and sequences created by neondb_owner:
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO api_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO api_user;
+```
+
+`ALTER DEFAULT PRIVILEGES` only applies to future objects created by the role
+running it. It does **not** grant access to the already-existing `trails` table.
+If you already ran it, run the `GRANT ... ON ALL TABLES` and
+`GRANT ... ON ALL SEQUENCES` statements as well.
+
+From the repository root, seed using the `api_user` connection string:
+
+```powershell
+$env:DATABASE_URL = "<api-user-neon-connection-string>"
+node scripts/seed-trails.js
+```
+
+Use the pooled connection string for the Vercel app. A direct connection can be
+used for a one-off seed if desired, but the current scripts do not automatically
+read `DATABASE_URL_UNPOOLED`.
+
+Verify the connection and data:
+
+```sql
+SELECT current_user, current_database();
+SELECT count(*) FROM trails;
+```
+
+Before seeding, the count should be `0`. After seeding, it should be `248`.
+When connected as `api_user`, `current_user` should be `api_user` and
+`current_database()` should be `neondb`.
+
+Troubleshooting:
+
+- `relation "trails" does not exist`: run `db/trails.sql` as `neondb_owner`.
+- `permission denied for table trails`: run the grants as `neondb_owner`.
+- `permission denied for schema public` while creating a table: use the owner
+  for DDL; `api_user` is not intended to create tables.
 
 ## 2. Check the Vercel application configuration
 
