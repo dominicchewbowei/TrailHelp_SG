@@ -7,6 +7,8 @@
     <!-- styles.css is compiled Tailwind output. Rebuild with: npm run build:css
          (or npm run watch:css to auto-rebuild on changes). See src/input.css. -->
     <link rel="stylesheet" href="styles.css" />
+    <!-- Leaflet CSS is served locally; see docs/SETUP.md for install/copy steps. -->
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   </head>
   <body class="bg-gray-50 text-gray-900 font-sans">
     <header class="bg-forest text-white px-6 py-4">
@@ -14,6 +16,16 @@
       <p class="text-accent mt-1">Find it. Hike it. Badge it.</p>
     </header>
     <main class="max-w-3xl mx-auto px-4 py-6">
+      <!-- Step 1: Reserve space for the interactive Leaflet map.
+           The trail list, filters, and detail views below remain unchanged. -->
+      <section id="trail-map-section" class="mb-6">
+        <h2 class="text-xl font-semibold text-forest mb-2">Trail map</h2>
+        <div
+          id="trail-map"
+          class="bg-white border border-gray-200 rounded-md h-96"
+          aria-label="Interactive trail map"
+        ></div>
+      </section>
       <section id="trail-list-section">
         <h2 class="text-xl font-semibold text-forest mb-2">Trails</h2>
         <!-- Filter controls use the values returned by the trails API. -->
@@ -42,6 +54,8 @@
         </button>
       </section>
     </main>
+    <!-- Load Leaflet before trails.js so map code can use the global L object. -->
+    <script src="vendor/leaflet/leaflet.js"></script>
     <script src="trails.js"></script>
   </body>
 </html>

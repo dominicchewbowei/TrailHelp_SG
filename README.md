@@ -27,6 +27,9 @@ Accounts will be required for the app; guest mode is not planned.
 - Seeded **248 trails** into the local `trailhelp` database: 87 Central Nature Reserve trails and 161 Park Connector Loop trails.
 - Built an Express API with Helmet, a local CORS origin allowlist, and parameterised database queries.
 - Built a minimal trails UI with a trail list, trail detail view, back button, and loading/error states.
+- Built an interactive Leaflet map with locally served assets, trailhead markers,
+  filter-synchronized markers, selected-route drawing/zooming, and filter-aware
+  route visibility.
 - Converted the UI to Tailwind CSS and added reproducible CSS build scripts:
   - `npm run build:css` — one-off minified build.
   - `npm run watch:css` — rebuild while developing.
@@ -35,36 +38,35 @@ Accounts will be required for the app; guest mode is not planned.
 
 ### Deployment status
 
-- The Express API has a Vercel deployment at <https://trailhelpsg.vercel.app/>; its `/health` endpoint was verified.
-- GitHub Pages for the static front end is planned, not completed.
-- The full Neon-backed production trail flow still needs to be configured and verified.
+- The Express API is deployed on Vercel at <https://trailhelpsg.vercel.app/>; its `/health` endpoint was verified.
+- The static front end is deployed on GitHub Pages at <https://dominicchewbowei.github.io/TrailHelp_SG/>.
+- The production Neon-backed `/api/trails` endpoint was verified to return 248 trails.
 
 ### Still to do
 
-- GitHub Pages deployment and production CORS configuration.
-- Production Neon schema, seed data, and connection verification.
-- Interactive map, filters, authentication, weather/directions proxies, hikes, badges, and all three tracking modes.
+- Onboarding, create-account, and login screens.
+- Authentication, weather/directions proxies, hikes, badges, and all three tracking modes.
 - Formal testing plan, cross-browser/phone testing, and final project documentation.
 
 ## Architecture
 
 ```text
-Static UI (local :5000; GitHub Pages planned)
+Static UI (local :5000; GitHub Pages deployed)
                     |
                     v
 Express API (local :3000; Vercel deployment)
                     |
                     v
-PostgreSQL (local :5432; Neon planned for production)
+PostgreSQL (local :5432; Neon production)
 ```
 
 OneMap directions and NEA weather will later be proxied through the server so API tokens and credentials stay off the front end.
 
 ## Technology stack
 
-- **Front end:** HTML, vanilla JavaScript, and compiled Tailwind CSS.
+- **Front end:** HTML, vanilla JavaScript, compiled Tailwind CSS, and Leaflet with OpenStreetMap tiles.
 - **Back end:** Node.js and Express.
-- **Database:** PostgreSQL with the `postgres` JS driver; Neon planned for production.
+- **Database:** PostgreSQL with the `postgres` JS driver; Neon for production.
 - **Geo data:** Turf.js for trail measurements and geometry processing.
 - **Security:** Helmet, CORS origin allowlist, parameterised queries, and a least-privilege database role.
 - **Design:** Figma wireframes and a static Figma HTML export.

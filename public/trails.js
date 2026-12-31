@@ -16,6 +16,43 @@ const trailTypeFilterEl = document.getElementById('trail-type-filter');
 // Keep the complete API response so filters can be applied without more requests.
 let allTrails = [];
 
+const mapEl = document.getElementById('trail-map');
+
+// Initialize the map only when both the container and local Leaflet script exist.
+// This keeps the trail list usable if the map assets fail to load.
+const trailMap =
+  mapEl && typeof L !== 'undefined'
+    ? L.map(mapEl).setView([1.3521, 103.8198], 11)
+    : null;
+
+if (trailMap) {
+  // OpenStreetMap supplies the tiles and requires attribution.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(trailMap);
+}
+
+// Keep the selected route so choosing another trail replaces the previous route.
+let selectedRouteLayer = null;
+
+// Remember the selected trail so filters can hide its route when it no longer matches.
+let selectedTrailSlug = null;
+
+// Keep trailhead markers in a layer so filters can replace them cleanly.
+const trailheadMarkerLayer = trailMap
+  ? L.layerGroup().addTo(trailMap)
+  : null;
+
+// Return to the same Singapore overview used when the map is initialized.
+function resetMapToOverview() {
+  if (!trailMap) return;
+
+  // Only the map view is reset; route visibility is handled separately.
+  trailMap.setView([1.3521, 103.8198], 11);
+}
+
 // Populate a filter dropdown with unique values from the API response.
 // The HTML already contains the "All" option with an empty value.
 function populateFilterOptions(filterEl, values) {
@@ -29,10 +66,34 @@ function populateFilterOptions(filterEl, values) {
   }
 }
 
+// Render markers for the trails currently shown in the list.
+function renderTrailheadMarkers(trails) {
+  if (!trailheadMarkerLayer) return;
+
+  // Remove old markers first so filtering never duplicates them.
+  trailheadMarkerLayer.clearLayers();
+
+  for (const trail of trails) {
+    // Only add markers when both coordinates are valid numbers.
+    if (
+      !Number.isFinite(trail.trailhead_lat) ||
+      !Number.isFinite(trail.trailhead_lng)
+    ) {
+      continue;
+    }
+    L.marker([trail.trailhead_lat, trail.trailhead_lng]).addTo(
+      trailheadMarkerLayer
+    );
+  }
+}
+
 // Render the trails that match the current filters.
 function renderTrails(trails) {
   // Clear previous results so changing filters does not duplicate items.
   listEl.replaceChildren();
+
+  // Keep map markers aligned with the filtered list, including empty results.
+  renderTrailheadMarkers(trails);
 
   if (trails.length === 0) {
     statusEl.textContent = 'No trails match the selected filters.';
@@ -74,6 +135,50 @@ function applyFilters() {
     return matchesDifficulty && matchesType;
   });
 
+  // Previous filter handling, kept for reference:
+  /*
+  // Remove the selected route when its trail is excluded by the current filters.
+  if (
+    selectedTrailSlug &&
+    !filteredTrails.some(trail => trail.slug === selectedTrailSlug)
+  ) {
+    if (trailMap && selectedRouteLayer) {
+      trailMap.removeLayer(selectedRouteLayer);
+      selectedRouteLayer = null;
+    }
+    selectedTrailSlug = null;
+  }
+
+  renderTrails(filteredTrails);
+
+  // Reset the map overview whenever either filter changes.
+  resetMapToOverview();
+  */
+
+  // Show or hide the selected route according to the current filtered list.
+  if (trailMap && selectedTrailSlug && selectedRouteLayer) {
+    const routeIsIncluded = filteredTrails.some(
+      trail => trail.slug === selectedTrailSlug
+    );
+
+    if (routeIsIncluded) {
+      // Re-add the route if an earlier filter hid it.
+      if (!trailMap.hasLayer(selectedRouteLayer)) {
+        selectedRouteLayer.addTo(trailMap);
+      }
+      trailMap.fitBounds(selectedRouteLayer.getBounds());
+    } else {
+      // Hide the route but retain it for a later filter change.
+      if (trailMap.hasLayer(selectedRouteLayer)) {
+        trailMap.removeLayer(selectedRouteLayer);
+      }
+      resetMapToOverview();
+    }
+  } else {
+    // With no selected route, filters return the map to its overview.
+    resetMapToOverview();
+  }
+
   renderTrails(filteredTrails);
 }
 
@@ -83,6 +188,24 @@ async function loadTrails() {
     const res = await fetch(`${API_BASE}/api/trails`);
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     allTrails = await res.json();
+
+    // Previous marker-loading approach, kept for reference. Markers now render
+    // with the filtered list in renderTrailheadMarkers().
+    /*
+    // Add trailhead markers using coordinates returned by the list API.
+    // Skip rows with missing or non-numeric coordinates so one bad row does not stop the list.
+    if (trailMap) {
+      for (const trail of allTrails) {
+        if (
+          !Number.isFinite(trail.trailhead_lat) ||
+          !Number.isFinite(trail.trailhead_lng)
+        ) {
+          continue;
+        }
+        L.marker([trail.trailhead_lat, trail.trailhead_lng]).addTo(trailMap);
+      }
+    }
+    */
 
     // Add the available filter values without hardcoding trail data.
     populateFilterOptions(
@@ -108,6 +231,24 @@ async function showDetail(slug) {
     return;
   }
   const trail = await res.json();
+
+  // Remember the selected trail so later filter changes can hide its route.
+  selectedTrailSlug = trail.slug;
+
+  // Draw the selected trail's GeoJSON and zoom the map to its bounds.
+  // Remove the previous route first so selections do not stack on the map.
+  if (trailMap) {
+    if (selectedRouteLayer) {
+      trailMap.removeLayer(selectedRouteLayer);
+      selectedRouteLayer = null;
+    }
+
+    if (trail.geometry) {
+      selectedRouteLayer = L.geoJSON(trail.geometry).addTo(trailMap);
+      trailMap.fitBounds(selectedRouteLayer.getBounds());
+    }
+  }
+
   document.getElementById('detail-name').textContent = trail.name;
   const info = document.getElementById('detail-info');
   info.replaceChildren();
@@ -136,6 +277,13 @@ async function showDetail(slug) {
 document.getElementById('back-button').addEventListener('click', () => {
   detailEl.hidden = true;
   listSection.hidden = false;
+
+  // Back to list leaves the map view and selected route unchanged.
+  /*
+  // Previous behavior, kept for reference:
+  // Return to the original map overview when leaving the detail view.
+  resetMapToOverview();
+  */
 });
 
 // Re-render the list whenever either filter changes.
