@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
+const authRoutes = require('./auth');
 // Previous synchronous import (kept for reference):
 // const sql = require('./db');
 const { getSql } = require('./db');
@@ -31,6 +32,9 @@ app.use(cors({ origin: allowedOrigins }));
 // Parse JSON request bodies, capped to guard against oversized payloads
 // (hike uploads with GPS points will need a larger limit later - plan 6.1).
 app.use(express.json({ limit: '100kb' }));
+
+// Mount authentication routes before the public trail routes.
+app.use('/api/auth', authRoutes);
 
 // Hello world route: proves the API is up after deployment (plan 4.4).
 app.get('/', (req, res) => {
