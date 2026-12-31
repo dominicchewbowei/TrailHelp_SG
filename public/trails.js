@@ -37,6 +37,11 @@ if (trailMap) {
 // Keep the selected route so choosing another trail replaces the previous route.
 let selectedRouteLayer = null;
 
+// Keep trailhead markers in a layer so filters can replace them cleanly.
+const trailheadMarkerLayer = trailMap
+  ? L.layerGroup().addTo(trailMap)
+  : null;
+
 // Populate a filter dropdown with unique values from the API response.
 // The HTML already contains the "All" option with an empty value.
 function populateFilterOptions(filterEl, values) {
@@ -50,10 +55,34 @@ function populateFilterOptions(filterEl, values) {
   }
 }
 
+// Render markers for the trails currently shown in the list.
+function renderTrailheadMarkers(trails) {
+  if (!trailheadMarkerLayer) return;
+
+  // Remove old markers first so filtering never duplicates them.
+  trailheadMarkerLayer.clearLayers();
+
+  for (const trail of trails) {
+    // Only add markers when both coordinates are valid numbers.
+    if (
+      !Number.isFinite(trail.trailhead_lat) ||
+      !Number.isFinite(trail.trailhead_lng)
+    ) {
+      continue;
+    }
+    L.marker([trail.trailhead_lat, trail.trailhead_lng]).addTo(
+      trailheadMarkerLayer
+    );
+  }
+}
+
 // Render the trails that match the current filters.
 function renderTrails(trails) {
   // Clear previous results so changing filters does not duplicate items.
   listEl.replaceChildren();
+
+  // Keep map markers aligned with the filtered list, including empty results.
+  renderTrailheadMarkers(trails);
 
   if (trails.length === 0) {
     statusEl.textContent = 'No trails match the selected filters.';
@@ -105,6 +134,9 @@ async function loadTrails() {
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     allTrails = await res.json();
 
+    // Previous marker-loading approach, kept for reference. Markers now render
+    // with the filtered list in renderTrailheadMarkers().
+    /*
     // Add trailhead markers using coordinates returned by the list API.
     // Skip rows with missing or non-numeric coordinates so one bad row does not stop the list.
     if (trailMap) {
@@ -118,6 +150,7 @@ async function loadTrails() {
         L.marker([trail.trailhead_lat, trail.trailhead_lng]).addTo(trailMap);
       }
     }
+    */
 
     // Add the available filter values without hardcoding trail data.
     populateFilterOptions(
