@@ -42,6 +42,18 @@ pgAdmin       :8080  → database admin UI
 - **Security:** helmet, cors (origin allowlist), parameterised queries,
   bcrypt/argon2 + JWT (planned)
 
+### Leaflet asset delivery: local files vs CDN
+
+| Approach | Advantages | Disadvantages |
+|---|---|---|
+| **Local assets** — install `leaflet` and copy its distribution files into `public/vendor/leaflet/` | No runtime request to a JavaScript/CSS CDN; predictable, pinned version; files are served with the static GitHub Pages UI; fewer third-party and CSP dependencies. | Requires an install/copy step and extra files to maintain; Leaflet's default marker images must be copied too; updates require replacing the assets. OpenStreetMap tiles are still external. |
+| **CDN** — load Leaflet CSS/JS from `unpkg` or `jsDelivr` in `index.html` | Quick setup with no frontend asset copy step; CDN caching can help across websites. | Depends on a third-party service at runtime; version updates can be less controlled; CSP, Subresource Integrity, availability, and offline/local development need consideration. OpenStreetMap tiles are still external. |
+
+**Decision:** use local Leaflet assets for reproducible deployment and to avoid a
+runtime JavaScript/CSS CDN. Pin the npm version and copy the complete Leaflet
+`dist` folder, including `images/`. This does not make OpenStreetMap tiles
+offline; tile requests remain external.
+
 ## Project structure
 
 ```
