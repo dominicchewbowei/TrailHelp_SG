@@ -10,34 +10,91 @@ const listEl = document.getElementById('trail-list');
 const statusEl = document.getElementById('status');
 const detailEl = document.getElementById('trail-detail');
 const listSection = document.getElementById('trail-list-section');
+const difficultyFilterEl = document.getElementById('difficulty-filter');
+const trailTypeFilterEl = document.getElementById('trail-type-filter');
+
+// Keep the complete API response so filters can be applied without more requests.
+let allTrails = [];
+
+// Populate a filter dropdown with unique values from the API response.
+// The HTML already contains the "All" option with an empty value.
+function populateFilterOptions(filterEl, values) {
+  const uniqueValues = [...new Set(values.filter(Boolean))].sort();
+
+  for (const value of uniqueValues) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+    filterEl.append(option);
+  }
+}
+
+// Render the trails that match the current filters.
+function renderTrails(trails) {
+  // Clear previous results so changing filters does not duplicate items.
+  listEl.replaceChildren();
+
+  if (trails.length === 0) {
+    statusEl.textContent = 'No trails match the selected filters.';
+    return;
+  }
+
+  statusEl.textContent = `${trails.length} trails found`;
+
+  // Build DOM nodes with textContent (never innerHTML) to avoid XSS
+  // with data coming from the API.
+  for (const trail of trails) {
+    const li = document.createElement('li');
+    li.className =
+      'bg-white border border-gray-200 border-l-4 border-l-accent rounded-md p-4 cursor-pointer hover:bg-gray-50';
+
+    const name = document.createElement('h3');
+    name.className = 'text-forest font-semibold text-lg mb-1';
+    name.textContent = trail.name;
+    li.appendChild(name);
+
+    const meta = document.createElement('p');
+    meta.className = 'text-gray-500 text-sm';
+    meta.textContent = `${trail.park} · ${(trail.length_m / 1000).toFixed(1)} km · ${trail.difficulty} · ${trail.trail_type}`;
+    li.appendChild(meta);
+
+    li.addEventListener('click', () => showDetail(trail.slug));
+    listEl.appendChild(li);
+  }
+}
+
+// Apply both filters together; an empty value means "All".
+function applyFilters() {
+  const difficulty = difficultyFilterEl.value;
+  const trailType = trailTypeFilterEl.value;
+
+  const filteredTrails = allTrails.filter(trail => {
+    const matchesDifficulty = !difficulty || trail.difficulty === difficulty;
+    const matchesType = !trailType || trail.trail_type === trailType;
+    return matchesDifficulty && matchesType;
+  });
+
+  renderTrails(filteredTrails);
+}
 
 // Load and render the trail list from the API.
 async function loadTrails() {
   try {
     const res = await fetch(`${API_BASE}/api/trails`);
     if (!res.ok) throw new Error(`API returned ${res.status}`);
-    const trails = await res.json();
-    statusEl.textContent = `${trails.length} trails found`;
-    // Build DOM nodes with textContent (never innerHTML) to avoid XSS
-    // with data coming from the API.
-    for (const trail of trails) {
-      const li = document.createElement('li');
-      li.className =
-        'bg-white border border-gray-200 border-l-4 border-l-accent rounded-md p-4 cursor-pointer hover:bg-gray-50';
+    allTrails = await res.json();
 
-      const name = document.createElement('h3');
-      name.className = 'text-forest font-semibold text-lg mb-1';
-      name.textContent = trail.name;
-      li.appendChild(name);
+    // Add the available filter values without hardcoding trail data.
+    populateFilterOptions(
+      difficultyFilterEl,
+      allTrails.map(trail => trail.difficulty)
+    );
+    populateFilterOptions(
+      trailTypeFilterEl,
+      allTrails.map(trail => trail.trail_type)
+    );
 
-      const meta = document.createElement('p');
-      meta.className = 'text-gray-500 text-sm';
-      meta.textContent = `${trail.park} · ${(trail.length_m / 1000).toFixed(1)} km · ${trail.difficulty} · ${trail.trail_type}`;
-      li.appendChild(meta);
-
-      li.addEventListener('click', () => showDetail(trail.slug));
-      listEl.appendChild(li);
-    }
+    renderTrails(allTrails);
   } catch (err) {
     statusEl.textContent = `Could not load trails: ${err.message}`;
   }
@@ -80,5 +137,9 @@ document.getElementById('back-button').addEventListener('click', () => {
   detailEl.hidden = true;
   listSection.hidden = false;
 });
+
+// Re-render the list whenever either filter changes.
+difficultyFilterEl.addEventListener('change', applyFilters);
+trailTypeFilterEl.addEventListener('change', applyFilters);
 
 loadTrails();
