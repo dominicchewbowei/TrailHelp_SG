@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TrailHelp SG onboarding welcome screen." />
+    <title>TrailHelp SG — Welcome</title>
+    <!-- styles.css is compiled Tailwind output. Run npm run build:css after changing classes. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-[#F4F7F2] font-sans text-[#13241A]">
+    <!-- Static A1 review only. Controls are disabled until A2–A5 navigation exists. -->
+    <main class="min-h-screen px-6 py-6 sm:px-8 md:flex md:items-center md:justify-center">
+      <section
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-title"
+      >
+        <!-- Mobile Skip; desktop Skip is beside Next in the content panel. -->
+        <div class="flex justify-end px-6 pt-6 md:hidden">
+          <button type="button" disabled class="font-semibold text-forest">
+            Skip
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <!-- Inline SVG keeps the illustration local and avoids another asset file. -->
+          <div class="px-6 pb-6 pt-4 md:p-6 md:pt-6">
+            <svg
+              class="h-72 w-full rounded-2xl md:h-80"
+              viewBox="0 0 984 960"
+              role="img"
+              aria-labelledby="welcome-illustration-title"
+            >
+              <title id="welcome-illustration-title">A trail through green hills</title>
+              <defs>
+                <clipPath id="welcome-illustration-clip">
+                  <rect width="984" height="960" rx="60" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#welcome-illustration-clip)">
+                <rect width="984" height="960" fill="#DCEBDD" />
+                <circle cx="855" cy="420" r="77" fill="#F2872B" />
+                <polygon points="0,960 246,480 443,720 689,288 984,672 984,960" fill="#4C9A6A" />
+                <polygon points="0,960 295,748 590,864 984,720 984,960" fill="#1E5B3A" />
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-col px-6 pb-8 md:p-8">
+            <p class="mb-4 hidden text-sm font-semibold text-forest md:block">Step 1 of 3</p>
+            <h1 id="onboarding-title" class="text-4xl font-bold leading-tight">
+              Find a trail that<br />fits you
+            </h1>
+            <p class="mt-4 text-[#566A5E]">
+              Browse every NParks trail in Singapore, with difficulty, distance and what to bring.
+            </p>
+            <div class="mt-auto pt-8">
+              <!-- Pagination is decorative; the text step label is available on desktop. -->
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-2 w-5 rounded-full bg-forest"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+              </div>
+              <div class="mt-6 flex items-center gap-4">
+                <button
+                  type="button"
+                  disabled
+                  class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white"
+                >
+                  Next
+                </button>
+                <button
+                  type="button"
+                  disabled
+                  class="hidden font-semibold text-forest md:inline-block"
+                >
+                  Skip
+                </button>
+              </div>
+              <button
+                type="button"
+                disabled
+                class="mt-4 w-full font-semibold text-forest"
+              >
+                I already have an account
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="onboarding.js"></script>
+  </body>
+</html>
