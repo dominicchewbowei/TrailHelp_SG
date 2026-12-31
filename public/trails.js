@@ -102,6 +102,20 @@ async function loadTrails() {
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     allTrails = await res.json();
 
+    // Add trailhead markers using coordinates returned by the list API.
+    // Skip rows with missing or non-numeric coordinates so one bad row does not stop the list.
+    if (trailMap) {
+      for (const trail of allTrails) {
+        if (
+          !Number.isFinite(trail.trailhead_lat) ||
+          !Number.isFinite(trail.trailhead_lng)
+        ) {
+          continue;
+        }
+        L.marker([trail.trailhead_lat, trail.trailhead_lng]).addTo(trailMap);
+      }
+    }
+
     // Add the available filter values without hardcoding trail data.
     populateFilterOptions(
       difficultyFilterEl,
