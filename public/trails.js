@@ -16,6 +16,24 @@ const trailTypeFilterEl = document.getElementById('trail-type-filter');
 // Keep the complete API response so filters can be applied without more requests.
 let allTrails = [];
 
+const mapEl = document.getElementById('trail-map');
+
+// Initialize the map only when both the container and local Leaflet script exist.
+// This keeps the trail list usable if the map assets fail to load.
+const trailMap =
+  mapEl && typeof L !== 'undefined'
+    ? L.map(mapEl).setView([1.3521, 103.8198], 11)
+    : null;
+
+if (trailMap) {
+  // OpenStreetMap supplies the tiles and requires attribution.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(trailMap);
+}
+
 // Populate a filter dropdown with unique values from the API response.
 // The HTML already contains the "All" option with an empty value.
 function populateFilterOptions(filterEl, values) {
