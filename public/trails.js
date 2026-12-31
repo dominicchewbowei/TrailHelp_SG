@@ -37,10 +37,21 @@ if (trailMap) {
 // Keep the selected route so choosing another trail replaces the previous route.
 let selectedRouteLayer = null;
 
+// Remember the selected trail so filters can hide its route when it no longer matches.
+let selectedTrailSlug = null;
+
 // Keep trailhead markers in a layer so filters can replace them cleanly.
 const trailheadMarkerLayer = trailMap
   ? L.layerGroup().addTo(trailMap)
   : null;
+
+// Return to the same Singapore overview used when the map is initialized.
+function resetMapToOverview() {
+  if (!trailMap) return;
+
+  // Keep the selected route visible; only the map view is reset.
+  trailMap.setView([1.3521, 103.8198], 11);
+}
 
 // Populate a filter dropdown with unique values from the API response.
 // The HTML already contains the "All" option with an empty value.
@@ -124,7 +135,22 @@ function applyFilters() {
     return matchesDifficulty && matchesType;
   });
 
+  // Remove the selected route when its trail is excluded by the current filters.
+  if (
+    selectedTrailSlug &&
+    !filteredTrails.some(trail => trail.slug === selectedTrailSlug)
+  ) {
+    if (trailMap && selectedRouteLayer) {
+      trailMap.removeLayer(selectedRouteLayer);
+      selectedRouteLayer = null;
+    }
+    selectedTrailSlug = null;
+  }
+
   renderTrails(filteredTrails);
+
+  // Reset the map overview whenever either filter changes.
+  resetMapToOverview();
 }
 
 // Load and render the trail list from the API.
@@ -177,6 +203,9 @@ async function showDetail(slug) {
   }
   const trail = await res.json();
 
+  // Remember the selected trail so later filter changes can hide its route.
+  selectedTrailSlug = trail.slug;
+
   // Draw the selected trail's GeoJSON and zoom the map to its bounds.
   // Remove the previous route first so selections do not stack on the map.
   if (trailMap) {
@@ -219,6 +248,9 @@ async function showDetail(slug) {
 document.getElementById('back-button').addEventListener('click', () => {
   detailEl.hidden = true;
   listSection.hidden = false;
+
+  // Return to the original map overview when leaving the detail view.
+  resetMapToOverview();
 });
 
 // Re-render the list whenever either filter changes.
