@@ -2,7 +2,9 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
-const authRoutes = require('./auth');
+// Previous combined auth router import (kept for reference):
+// const authRoutes = require('./auth');
+const authRoutes = require('./routes/auth');
 // Previous synchronous import (kept for reference):
 // const sql = require('./db');
 const { getSql } = require('./db');
