@@ -2,9 +2,9 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
-// Previous combined auth router import (kept for reference):
-// const authRoutes = require('./auth');
-const authRoutes = require('./routes/auth');
+const { rateLimit } = require('express-rate-limit');
+const authController = require('./controllers/authController');
+const { authenticateToken } = require('./middlewares/authMiddleware');
 // Previous synchronous import (kept for reference):
 // const sql = require('./db');
 const { getSql } = require('./db');
@@ -35,8 +35,28 @@ app.use(cors({ origin: allowedOrigins }));
 // (hike uploads with GPS points will need a larger limit later - plan 6.1).
 app.use(express.json({ limit: '100kb' }));
 
-// Mount authentication routes before the public trail routes.
-app.use('/api/auth', authRoutes);
+// Limit registration attempts from each IP to reduce automated account creation.
+const registerLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many registration attempts. Please try again later.' },
+});
+
+// Apply a separate limit to login attempts to reduce password guessing.
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many login attempts. Please try again later.' },
+});
+
+// Auth routes use the same controller and middleware pattern as the other API routes.
+app.post('/api/auth/register', registerLimiter, authController.register);
+app.post('/api/auth/login', loginLimiter, authController.login);
+app.get('/api/auth/me', authenticateToken, authController.getMe);
 
 // Hello world route: proves the API is up after deployment (plan 4.4).
 app.get('/', (req, res) => {

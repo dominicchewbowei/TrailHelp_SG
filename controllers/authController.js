@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { getSql } = require('../db');
+const userModel = require('../models/userModel');
 
 // Validate only the rules required for account creation.
 function validateRegistration(body = {}) {
@@ -40,16 +40,9 @@ async function register(req, res) {
   try {
     // Hash with cost 12; never store or log the plaintext password.
     const passwordHash = await bcrypt.hash(password, 12);
-    const sql = await getSql();
+    const user = await userModel.createUser(username, passwordHash);
 
-    // Parameterized query prevents SQL injection; the unique index handles duplicates.
-    const rows = await sql`
-      INSERT INTO users (username, password_hash)
-      VALUES (${username}, ${passwordHash})
-      RETURNING id, username, created_at
-    `;
-
-    return res.status(201).json({ user: rows[0] });
+    return res.status(201).json({ user });
   } catch (err) {
     // Postgres unique violation code 23505 means the username already exists.
     if (err.code === '23505') {
@@ -75,16 +68,7 @@ async function login(req, res) {
   }
 
   try {
-    const sql = await getSql();
-
-    // Match usernames case-insensitively with a parameterized query.
-    const rows = await sql`
-      SELECT id, username, password_hash
-      FROM users
-      WHERE lower(username) = lower(${username})
-    `;
-
-    const user = rows[0];
+    const user = await userModel.getUserByUsername(username);
     const passwordMatches = user
       ? await bcrypt.compare(password, user.password_hash)
       : false;
@@ -114,18 +98,13 @@ async function login(req, res) {
 // Return the current user after the route middleware has verified the JWT.
 async function getMe(req, res) {
   try {
-    const sql = await getSql();
-    const rows = await sql`
-      SELECT id, username, created_at
-      FROM users
-      WHERE id = ${req.user.id}
-    `;
+    const user = await userModel.getUserById(req.user.id);
 
-    if (rows.length === 0) {
+    if (!user) {
       return res.status(401).json({ error: 'Invalid or expired token.' });
     }
 
-    return res.json({ user: rows[0] });
+    return res.json({ user });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Something went wrong' });
