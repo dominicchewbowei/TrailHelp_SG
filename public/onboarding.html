@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="bg-[#F4F7F2] font-sans text-[#13241A]">
-    <!-- Static A1–A5 review. A5 login uses the API; other auth controls remain disabled. -->
+    <!-- A4 registration and A5 login use the API; other controls remain static. -->
     <main class="min-h-screen px-6 py-6 sm:px-8 md:flex md:items-center md:justify-center">
       <section
         id="onboarding-step-1"
@@ -270,7 +270,7 @@
         </div>
       </section>
 
-      <!-- A4 static create-account form; authentication is not implemented. -->
+      <!-- A4 create-account form; registration uses the API. -->
       <section
         id="onboarding-step-4"
         data-onboarding-step="4"
@@ -295,7 +295,7 @@
           <div class="px-6 pb-8 md:p-8">
             <h2 id="onboarding-a4-title" class="text-3xl font-bold">Create your account</h2>
             <p class="mt-2 text-[#566A5E]">Save badges and hikes to your account.</p>
-            <form class="mt-6 grid gap-4" data-auth-form="register">
+            <form id="a4-register-form" class="mt-6 grid gap-4" data-auth-form="register">
               <div>
                 <label for="a4-username" class="font-semibold">Username</label>
                 <input
@@ -340,10 +340,18 @@
               <div class="rounded-2xl border border-accent bg-[#FFF0DA] p-4 text-sm">
                 <strong>i</strong> We don't collect your email, so a lost password can't be reset. A password manager helps.
               </div>
-              <button type="button" disabled class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+              <!-- Previous disabled static Create account control, kept for reference:
+              <button type="button" disabled>Create account</button>
+              -->
+              <button
+                id="a4-register-button"
+                type="submit"
+                class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white"
+              >
                 Create account
               </button>
             </form>
+            <p id="a4-register-status" class="mt-4 text-sm" aria-live="polite"></p>
             <button type="button" data-onboarding-go="5" class="mt-4 w-full font-semibold text-forest">
               Already have an account? Log in
             </button>

@@ -1,8 +1,6 @@
 /*
-// Static A1 onboarding review.
-// The controls in onboarding.html were intentionally disabled because A2–A5
-// screens and their navigation had not been implemented yet.
-// Future steps can add navigation here without changing the visual layout.
+// A1 onboarding navigation.
+// A4 registration and A5 login use the API; other controls remain static.
 */
 
 const onboardingSteps = document.querySelectorAll('[data-onboarding-step]');
@@ -92,6 +90,53 @@ const validateA5Password = setupField('a5-password', 'a5-password-error', value 
   return value ? '' : 'Password is required.';
 });
 
+async function registerUser() {
+  const form = document.getElementById('a4-register-form');
+  const button = document.getElementById('a4-register-button');
+  const status = document.getElementById('a4-register-status');
+  const username = document.getElementById('a4-username');
+  const password = document.getElementById('a4-password');
+
+  // Prevent duplicate requests while a registration request is in progress.
+  if (button.disabled) return;
+
+  const usernameValid = validateA4Username();
+  const passwordValid = validateA4Password();
+  if (!usernameValid || !passwordValid) {
+    status.textContent = 'Please correct the highlighted fields.';
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = 'Creating account...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username.value, password: password.value }),
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok || !data.user) {
+      status.textContent = data.error || 'Could not create the account. Please try again.';
+      return;
+    }
+
+    // Registration does not return a token, so return to login instead of auto-login.
+    const registeredUsername = username.value;
+    form.reset();
+    showOnboardingStep(5);
+    document.getElementById('a5-username').value = registeredUsername;
+    document.getElementById('a5-login-status').textContent =
+      'Account created. Log in to continue.';
+  } catch (err) {
+    status.textContent = 'Could not connect to the API. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function loginUser() {
   const button = document.getElementById('a5-login-button');
   const status = document.getElementById('a5-login-status');
@@ -135,18 +180,19 @@ async function loginUser() {
   }
 }
 
-// Handle static A4 validation and API-backed A5 login without browser submission.
+// Handle API-backed A4 registration and A5 login without browser submission.
 document.querySelectorAll('[data-auth-form]').forEach(form => {
   form.addEventListener('submit', async event => {
     event.preventDefault();
+
+    if (form.dataset.authForm === 'register') {
+      await registerUser();
+      return;
+    }
 
     if (form.dataset.authForm === 'login') {
       await loginUser();
       return;
     }
-
-    // A4 registration remains a static preview.
-    validateA4Username();
-    validateA4Password();
   });
 });
