@@ -1,7 +1,7 @@
 // Minimal trails UI for local dev and GitHub Pages (action plan deliverable 4).
 // Styled with Tailwind utility classes (see tailwind.config.js for brand colors).
 // API base auto-switches: localhost during local dev, Vercel in production.
-const API_BASE =
+const TRAILS_API_BASE =
   location.hostname === 'localhost' || location.hostname === '127.0.0.1'
     ? 'http://localhost:3000'
     : 'https://trailhelpsg.vercel.app';
@@ -33,6 +33,13 @@ if (trailMap) {
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(trailMap);
 }
+
+// The combined page hides the trails view initially; recalculate the map size when it opens.
+window.addEventListener('trails:show', () => {
+  if (trailMap) {
+    requestAnimationFrame(() => trailMap.invalidateSize());
+  }
+});
 
 // Keep the selected route so choosing another trail replaces the previous route.
 let selectedRouteLayer = null;
@@ -185,7 +192,7 @@ function applyFilters() {
 // Load and render the trail list from the API.
 async function loadTrails() {
   try {
-    const res = await fetch(`${API_BASE}/api/trails`);
+    const res = await fetch(`${TRAILS_API_BASE}/api/trails`);
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     allTrails = await res.json();
 
@@ -225,7 +232,7 @@ async function loadTrails() {
 
 // Show trail detail (including geometry info) in the detail panel.
 async function showDetail(slug) {
-  const res = await fetch(`${API_BASE}/api/trails/${encodeURIComponent(slug)}`);
+  const res = await fetch(`${TRAILS_API_BASE}/api/trails/${encodeURIComponent(slug)}`);
   if (!res.ok) {
     statusEl.textContent = `Could not load trail: ${res.status}`;
     return;

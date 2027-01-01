@@ -3,19 +3,460 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TrailHelp SG — Trails</title>
-    <!-- styles.css is compiled Tailwind output. Rebuild with: npm run build:css
-         (or npm run watch:css to auto-rebuild on changes). See src/input.css. -->
+    <meta name="description" content="TrailHelp SG onboarding and trail explorer." />
+    <title>TrailHelp SG</title>
+    <!-- styles.css is compiled Tailwind output. Run npm run build:css after changing classes. -->
     <link rel="stylesheet" href="styles.css" />
-    <!-- Leaflet CSS is served locally; see docs/SETUP.md for install/copy steps. -->
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   </head>
-  <body class="bg-gray-50 text-gray-900 font-sans">
-    <header class="bg-forest text-white px-6 py-4">
+  <body class="bg-[#F4F7F2] font-sans text-[#13241A]">
+    <!-- The combined page keeps the JWT in memory when switching between views. -->
+    <div id="onboarding-view">
+<main class="min-h-screen px-6 py-6 sm:px-8 md:flex md:items-center md:justify-center">
+      <section
+        id="onboarding-step-1"
+        data-onboarding-step="1"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-title"
+      >
+        <!-- Mobile Skip; desktop Skip is beside Next in the content panel. -->
+        <div class="flex justify-end px-6 pt-6 md:hidden">
+          <button type="button" data-onboarding-skip class="font-semibold text-forest">
+            Skip
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <!-- Inline SVG keeps the illustration local and avoids another asset file. -->
+          <div class="px-6 pb-6 pt-4 md:p-6 md:pt-6">
+            <svg
+              class="h-72 w-full rounded-2xl md:h-80"
+              viewBox="0 0 984 960"
+              role="img"
+              aria-labelledby="welcome-illustration-title"
+            >
+              <title id="welcome-illustration-title">A trail through green hills</title>
+              <defs>
+                <clipPath id="welcome-illustration-clip">
+                  <rect width="984" height="960" rx="60" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#welcome-illustration-clip)">
+                <rect width="984" height="960" fill="#DCEBDD" />
+                <circle cx="855" cy="420" r="77" fill="#F2872B" />
+                <polygon points="0,960 246,480 443,720 689,288 984,672 984,960" fill="#4C9A6A" />
+                <polygon points="0,960 295,748 590,864 984,720 984,960" fill="#1E5B3A" />
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-col px-6 pb-8 md:p-8">
+            <p class="mb-4 hidden text-sm font-semibold text-forest md:block">Step 1 of 3</p>
+            <h1 id="onboarding-title" class="text-4xl font-bold leading-tight">
+              Find a trail that<br />fits you
+            </h1>
+            <p class="mt-4 text-[#566A5E]">
+              Browse every NParks trail in Singapore, with difficulty, distance and what to bring.
+            </p>
+            <div class="mt-auto pt-8">
+              <!-- Pagination is decorative; the text step label is available on desktop. -->
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-2 w-5 rounded-full bg-forest"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+              </div>
+              <div class="mt-6 flex items-center gap-4">
+                <!-- Previous static A1 Next control, kept for reference:
+                <button type="button" disabled>Next</button>
+                -->
+                <button
+                  id="onboarding-next"
+                  type="button"
+                  class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white"
+                >
+                  Next
+                </button>
+                <button
+                  type="button"
+                  data-onboarding-skip
+                  class="hidden font-semibold text-forest md:inline-block"
+                >
+                  Skip
+                </button>
+              </div>
+              <button
+                type="button"
+                data-onboarding-go="5"
+                class="mt-4 w-full font-semibold text-forest"
+              >
+                I already have an account
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A2 is hidden until the A1 Next button is clicked. -->
+      <section
+        id="onboarding-step-2"
+        data-onboarding-step="2"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a2-title"
+        hidden
+      >
+        <div class="flex justify-end px-6 pt-6 md:hidden">
+          <button type="button" data-onboarding-skip class="font-semibold text-forest">
+            Skip
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="px-6 pb-6 pt-4 md:p-6 md:pt-6">
+            <!-- Static weather example from the A2 wireframe; no live API yet. -->
+            <div class="mb-4 flex items-center gap-3 rounded-2xl border border-accent bg-[#FFF0DA] p-3">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-bold">
+                !
+              </span>
+              <p class="text-sm font-medium">31 C, rain likely at 3 pm</p>
+            </div>
+
+            <article class="mb-4 rounded-2xl border border-[#CCDACF] p-4">
+              <div class="flex items-center gap-4">
+                <svg class="h-20 w-20 shrink-0 rounded-xl" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect width="100" height="100" rx="12" fill="#DCEBDD" />
+                  <circle cx="78" cy="22" r="8" fill="#F2872B" />
+                  <polygon points="0,100 30,48 48,68 68,38 100,72 100,100" fill="#4C9A6A" />
+                  <polygon points="0,100 35,76 65,86 100,72 100,100" fill="#1E5B3A" />
+                </svg>
+                <div>
+                  <h3 class="text-lg font-bold">Dairy Farm Park</h3>
+                  <span class="mt-2 inline-block rounded-full bg-[#D9F0E0] px-3 py-1 text-xs font-semibold text-[#1B6B3E]">
+                    Easy
+                  </span>
+                  <p class="mt-2 text-sm text-[#566A5E]">4.1 km, 1 h 30 min</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-2xl border border-[#CCDACF] p-4">
+              <div class="flex items-center gap-4">
+                <svg class="h-20 w-20 shrink-0 rounded-xl" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect width="100" height="100" rx="12" fill="#DCEBDD" />
+                  <circle cx="78" cy="22" r="8" fill="#F2872B" />
+                  <polygon points="0,100 30,48 48,68 68,38 100,72 100,100" fill="#4C9A6A" />
+                  <polygon points="0,100 35,76 65,86 100,72 100,100" fill="#1E5B3A" />
+                </svg>
+                <div>
+                  <h3 class="text-lg font-bold">Forest Walk</h3>
+                  <span class="mt-2 inline-block rounded-full bg-[#E6E3DF] px-3 py-1 text-xs font-semibold text-[#4A433B]">
+                    Closed
+                  </span>
+                  <p class="mt-2 text-sm text-[#566A5E]">Closed for slope repair</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="flex flex-col px-6 pb-8 md:p-8">
+            <p class="mb-4 hidden text-sm font-semibold text-forest md:block">Step 2 of 3</p>
+            <h2 id="onboarding-a2-title" class="text-4xl font-bold leading-tight">
+              Know before<br />you go
+            </h2>
+            <p class="mt-4 text-[#566A5E]">
+              See the weather and any trail closures before you leave home.
+            </p>
+            <div class="mt-auto pt-8">
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-5 rounded-full bg-forest"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+              </div>
+              <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <button
+                  id="onboarding-a2-next"
+                  type="button"
+                  class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white sm:w-auto"
+                >
+                  Next
+                </button>
+                <button id="onboarding-back" type="button" class="font-semibold text-forest">
+                  Back
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A3 is hidden until a Next or Skip control opens it. -->
+      <section
+        id="onboarding-step-3"
+        data-onboarding-step="3"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a3-title"
+        hidden
+      >
+        <div class="flex justify-end px-6 pt-6 md:hidden">
+          <button type="button" disabled class="font-semibold text-forest">
+            Skip
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="px-6 pb-6 pt-4 md:p-6 md:pt-6">
+            <!-- Static map illustration from the A3 wireframe; no live map yet. -->
+            <svg
+              class="h-80 w-full rounded-2xl md:h-96"
+              viewBox="0 0 984 1100"
+              role="img"
+              aria-labelledby="onboarding-a3-map-title"
+            >
+              <title id="onboarding-a3-map-title">A hiking route ending at a trail badge</title>
+              <defs>
+                <clipPath id="onboarding-a3-map-clip">
+                  <rect width="984" height="1100" rx="60" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#onboarding-a3-map-clip)">
+                <rect width="984" height="1100" fill="#D3E6D8" />
+                <polygon points="146,358 638,297 933,489 884,880 441,1011 107,793" fill="#B9D9C3" />
+                <ellipse cx="835" cy="1011" rx="118" ry="35" fill="#BFDDEB" />
+                <polyline points="48,489 540,558 1032,445" fill="none" stroke="#FFFFFF" stroke-width="15" />
+                <polyline points="736,228 589,750 687,1098" fill="none" stroke="#FFFFFF" stroke-width="15" />
+                <polyline points="166,993 264,854 225,715 382,628 540,680 658,541 815,489 913,349" fill="none" stroke="#FFFFFF" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="166,993 264,854 225,715 382,628 540,680 658,541 815,489 913,349" fill="none" stroke="#1E5B3A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 18" />
+                <polyline points="166,993 264,854 225,715 382,628 540,680 604,603" fill="none" stroke="#F2872B" stroke-width="18" stroke-linecap="round" />
+                <circle cx="166" cy="993" r="33" fill="#1E5B3A" stroke="#FFFFFF" stroke-width="7" />
+                <text x="166" y="1005" font-size="33" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text>
+                <circle cx="913" cy="349" r="33" fill="#13241A" stroke="#FFFFFF" stroke-width="7" />
+                <text x="913" y="361" font-size="33" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text>
+                <circle cx="604" cy="603" r="51" fill="#2F6BFF" fill-opacity=".25" />
+                <circle cx="604" cy="603" r="24" fill="#2F6BFF" stroke="#FFFFFF" stroke-width="7" />
+                <circle cx="894" cy="990" r="78" fill="#DCEBDD" stroke="#1E5B3A" stroke-width="7" />
+                <circle cx="894" cy="990" r="57" fill="none" stroke="#1E5B3A" stroke-width="3" />
+                <text x="894" y="1015" font-size="70" font-weight="700" fill="#1E5B3A" text-anchor="middle">D</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex flex-col px-6 pb-8 md:p-8">
+            <p class="mb-4 hidden text-sm font-semibold text-forest md:block">Step 3 of 3</p>
+            <h2 id="onboarding-a3-title" class="text-4xl font-bold leading-tight">
+              Hike the route,<br />earn the badge
+            </h2>
+            <p class="mt-4 text-[#566A5E]">
+              Finish the whole route to unlock a badge saved to your account.
+            </p>
+            <div class="mt-6 flex items-start gap-3 rounded-2xl border border-[#CCDACF] p-4">
+              <svg class="h-8 w-8 shrink-0 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              <p class="text-sm">
+                <span class="font-semibold">We ask for location only</span><br />
+                <span class="text-[#566A5E]">when you start hiking.</span>
+              </p>
+            </div>
+            <div class="mt-auto pt-8">
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-2 rounded-full bg-[#CCDACF]"></span>
+                <span class="h-2 w-5 rounded-full bg-forest"></span>
+              </div>
+              <div class="mt-6 grid gap-3">
+                <button type="button" data-onboarding-go="4" class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+                  Create account
+                </button>
+                <button type="button" data-onboarding-go="5" class="w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
+                  Log in
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A4 create-account form; registration uses the API. -->
+      <section
+        id="onboarding-step-4"
+        data-onboarding-step="4"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a4-title"
+        hidden
+      >
+        <div class="px-6 pt-6">
+          <button type="button" data-onboarding-go="3" class="font-semibold text-forest" aria-label="Back to onboarding">
+            ←
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="hidden px-6 pb-6 pt-4 md:block md:p-6">
+            <svg class="h-80 w-full rounded-2xl" viewBox="0 0 984 960" aria-hidden="true">
+              <rect width="984" height="960" rx="60" fill="#DCEBDD" />
+              <circle cx="855" cy="420" r="77" fill="#F2872B" />
+              <polygon points="0,960 246,480 443,720 689,288 984,672 984,960" fill="#4C9A6A" />
+              <polygon points="0,960 295,748 590,864 984,720 984,960" fill="#1E5B3A" />
+            </svg>
+          </div>
+          <div class="px-6 pb-8 md:p-8">
+            <h2 id="onboarding-a4-title" class="text-3xl font-bold">Create your account</h2>
+            <p class="mt-2 text-[#566A5E]">Save badges and hikes to your account.</p>
+            <form id="a4-register-form" class="mt-6 grid gap-4" data-auth-form="register">
+              <div>
+                <label for="a4-username" class="font-semibold">Username</label>
+                <input
+                  id="a4-username"
+                  name="username"
+                  type="text"
+                  placeholder="Choose a username"
+                  autocomplete="username"
+                  aria-describedby="a4-username-hint a4-username-error"
+                  class="mt-2 w-full rounded-2xl border border-[#CCDACF] p-3"
+                />
+                <p id="a4-username-hint" class="mt-2 text-sm text-[#566A5E]">Letters, numbers and underscores, 3 to 20.</p>
+                <p id="a4-username-error" class="mt-2 text-sm text-red-700" aria-live="polite" hidden></p>
+              </div>
+              <div>
+                <label for="a4-password" class="font-semibold">Password</label>
+                <div class="relative">
+                  <input
+                    id="a4-password"
+                    name="password"
+                    type="password"
+                    placeholder="At least 10 characters"
+                    autocomplete="new-password"
+                    aria-describedby="a4-password-hint a4-password-error"
+                    class="mt-2 w-full rounded-2xl border border-forest p-3 pr-16"
+                  />
+                  <button type="button" disabled class="absolute right-3 top-4 text-sm font-semibold text-forest">
+                    Show
+                  </button>
+                </div>
+                <!-- Static strength example only; no dynamic strength scoring yet. -->
+                <div class="mt-3 flex items-center gap-2" aria-hidden="true">
+                  <span class="h-1.5 w-12 rounded-full bg-accent"></span>
+                  <span class="h-1.5 w-12 rounded-full bg-accent"></span>
+                  <span class="h-1.5 w-12 rounded-full bg-[#CCDACF]"></span>
+                  <span class="h-1.5 w-12 rounded-full bg-[#CCDACF]"></span>
+                  <span class="ml-auto text-sm font-semibold">Fair</span>
+                </div>
+                <p id="a4-password-hint" class="mt-2 text-sm text-[#566A5E]">At least 10 characters. A passphrase works well.</p>
+                <p id="a4-password-error" class="mt-2 text-sm text-red-700" aria-live="polite" hidden></p>
+              </div>
+              <div class="rounded-2xl border border-accent bg-[#FFF0DA] p-4 text-sm">
+                <strong>i</strong> We don't collect your email, so a lost password can't be reset. A password manager helps.
+              </div>
+              <!-- Previous disabled static Create account control, kept for reference:
+              <button type="button" disabled>Create account</button>
+              -->
+              <button
+                id="a4-register-button"
+                type="submit"
+                class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white"
+              >
+                Create account
+              </button>
+            </form>
+            <p id="a4-register-status" class="mt-4 text-sm" aria-live="polite"></p>
+            <button type="button" data-onboarding-go="5" class="mt-4 w-full font-semibold text-forest">
+              Already have an account? Log in
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- A5 login form; the token is kept only in memory after login. -->
+      <section
+        id="onboarding-step-5"
+        data-onboarding-step="5"
+        class="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#CCDACF] bg-white md:max-w-3xl md:rounded-2xl"
+        aria-labelledby="onboarding-a5-title"
+        hidden
+      >
+        <div class="px-6 pt-6">
+          <button type="button" data-onboarding-go="3" class="font-semibold text-forest" aria-label="Back to onboarding">
+            ←
+          </button>
+        </div>
+        <div class="md:grid md:grid-cols-2">
+          <div class="hidden px-6 pb-6 pt-4 md:block md:p-6">
+            <svg class="h-80 w-full rounded-2xl" viewBox="0 0 984 960" aria-hidden="true">
+              <rect width="984" height="960" rx="60" fill="#DCEBDD" />
+              <circle cx="855" cy="420" r="77" fill="#F2872B" />
+              <polygon points="0,960 246,480 443,720 689,288 984,672 984,960" fill="#4C9A6A" />
+              <polygon points="0,960 295,748 590,864 984,720 984,960" fill="#1E5B3A" />
+            </svg>
+          </div>
+          <div class="px-6 pb-8 md:p-8">
+            <div class="mb-6 flex items-center gap-3 md:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-bold text-white">T</span>
+              <span class="text-lg font-bold">TrailHelp SG</span>
+            </div>
+            <h2 id="onboarding-a5-title" class="text-3xl font-bold">Welcome back</h2>
+            <p class="mt-2 text-[#566A5E]">Log in to see your badges and hikes.</p>
+            <form id="a5-login-form" class="mt-6 grid gap-4" data-auth-form="login">
+              <div>
+                <label for="a5-username" class="font-semibold">Username</label>
+                <input
+                  id="a5-username"
+                  name="username"
+                  type="text"
+                  placeholder="Your username"
+                  autocomplete="username"
+                  aria-describedby="a5-username-error"
+                  class="mt-2 w-full rounded-2xl border border-[#CCDACF] p-3"
+                />
+                <p id="a5-username-error" class="mt-2 text-sm text-red-700" aria-live="polite" hidden></p>
+              </div>
+              <div>
+                <label for="a5-password" class="font-semibold">Password</label>
+                <div class="relative">
+                  <input
+                    id="a5-password"
+                    name="password"
+                    type="password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                    aria-describedby="a5-password-error"
+                    class="mt-2 w-full rounded-2xl border border-[#CCDACF] p-3 pr-16"
+                  />
+                  <button type="button" disabled class="absolute right-3 top-4 text-sm font-semibold text-forest">
+                    Show
+                  </button>
+                </div>
+                <p id="a5-password-error" class="mt-2 text-sm text-red-700" aria-live="polite" hidden></p>
+              </div>
+              <!-- Previous disabled static Log in control, kept for reference:
+              <button type="button" disabled>Log in</button>
+              -->
+              <button
+                id="a5-login-button"
+                type="submit"
+                class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white"
+              >
+                Log in
+              </button>
+            </form>
+            <p id="a5-login-status" class="mt-4 text-sm" aria-live="polite"></p>
+            <!-- Logout clears the in-memory JWT; there is no server session to revoke. -->
+            <button id="a5-logout-button" type="button" class="mt-4 w-full font-semibold text-forest" hidden>
+              Log out
+            </button>
+            <p class="mt-4 text-center text-[#566A5E]">New here?</p>
+            <button type="button" data-onboarding-go="4" class="mt-3 w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
+              Create account
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <div id="trails-view" class="bg-gray-50 text-gray-900" hidden>
+<header class="bg-forest text-white px-6 py-4">
       <h1 class="text-2xl font-bold">TrailHelp SG</h1>
       <p class="text-accent mt-1">Find it. Hike it. Badge it.</p>
+      <button id="trails-logout-button" type="button" class="mt-2 font-semibold text-accent" hidden>
+        Log out
+      </button>
     </header>
-    <main class="max-w-3xl mx-auto px-4 py-6">
+<main class="max-w-3xl mx-auto px-4 py-6">
       <!-- Step 1: Reserve space for the interactive Leaflet map.
            The trail list, filters, and detail views below remain unchanged. -->
       <section id="trail-map-section" class="mb-6">
@@ -54,8 +495,11 @@
         </button>
       </section>
     </main>
-    <!-- Load Leaflet before trails.js so map code can use the global L object. -->
+    </div>
+
+    <!-- Load Leaflet first, then onboarding navigation, then the trails UI. -->
     <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="onboarding.js"></script>
     <script src="trails.js"></script>
   </body>
 </html>
