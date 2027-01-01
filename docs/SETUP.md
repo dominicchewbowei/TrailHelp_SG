@@ -18,7 +18,7 @@ All major steps to reproduce the running app locally, in order:
   PGPASSWORD=<your api_user password>
   PGDATABASE=trailhelp
   PORT=3000
-  JWT_SECRET=<long random string>   # needed when auth is built
+  JWT_SECRET=<long random string>   # required for signing login tokens
   ```
 
 ## 2. Install dependencies
@@ -28,12 +28,13 @@ npm install
 ```
 
 (Installs express, helmet, dotenv, postgres, @turf/turf, cors, leaflet,
-bcryptjs, express-rate-limit, tailwindcss, etc.)
+bcryptjs, express-rate-limit, jsonwebtoken, tailwindcss, etc.)
 
-Authentication registration uses `bcryptjs` (the bcrypt implementation used by
-this project) for password hashing and `express-rate-limit` for registration
-rate limiting. Both are local npm dependencies; run `npm install` from the
-repository root rather than installing them globally.
+Authentication uses `bcryptjs` (the bcrypt implementation used by this project)
+for password hashing, `express-rate-limit` for registration and login rate
+limiting, and `jsonwebtoken` for signing login tokens. All are local npm
+dependencies; run `npm install` from the repository root rather than installing
+them globally.
 
 ### Leaflet map assets
 

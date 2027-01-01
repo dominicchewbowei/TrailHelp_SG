@@ -1,5 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const { rateLimit } = require('express-rate-limit');
 const { getSql } = require('./db');
 
@@ -14,6 +15,15 @@ const registerLimiter = rateLimit({
   message: { error: 'Too many registration attempts. Please try again later.' },
 });
 
+// Apply a separate limit to login attempts to reduce password guessing.
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many login attempts. Please try again later.' },
+});
+
 // Validate only the rules required for account creation.
 function validateRegistration(body = {}) {
   const username = typeof body.username === 'string' ? body.username : '';
@@ -24,6 +34,18 @@ function validateRegistration(body = {}) {
   }
   if (password.length < 10) {
     return { error: 'Password must be at least 10 characters.' };
+  }
+
+  return { username, password };
+}
+
+// Login uses the same generic error for missing or incorrect credentials.
+function validateLogin(body = {}) {
+  const username = typeof body.username === 'string' ? body.username : '';
+  const password = typeof body.password === 'string' ? body.password : '';
+
+  if (!username || !password) {
+    return { error: 'Invalid username or password.' };
   }
 
   return { username, password };
@@ -55,6 +77,55 @@ router.post('/register', registerLimiter, async (req, res) => {
       return res.status(409).json({ error: 'Username is already taken.' });
     }
 
+    console.error(err);
+    return res.status(500).json({ error: 'Something went wrong' });
+  }
+});
+
+router.post('/login', loginLimiter, async (req, res) => {
+  const { username, password, error } = validateLogin(req.body);
+
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET is not configured');
+    return res.status(500).json({ error: 'Something went wrong' });
+  }
+
+  try {
+    const sql = await getSql();
+
+    // Match usernames case-insensitively with a parameterized query.
+    const rows = await sql`
+      SELECT id, username, password_hash
+      FROM users
+      WHERE lower(username) = lower(${username})
+    `;
+
+    const user = rows[0];
+    const passwordMatches = user
+      ? await bcrypt.compare(password, user.password_hash)
+      : false;
+
+    // Use one generic error so login does not reveal whether a username exists.
+    if (!user || !passwordMatches) {
+      return res.status(401).json({ error: 'Invalid username or password.' });
+    }
+
+    // The token contains only the user id and username, never the password hash.
+    const token = jwt.sign(
+      { username: user.username },
+      process.env.JWT_SECRET,
+      { subject: String(user.id), expiresIn: '1h' }
+    );
+
+    return res.json({
+      token,
+      user: { id: user.id, username: user.username },
+    });
+  } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Something went wrong' });
   }
