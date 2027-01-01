@@ -1,6 +1,6 @@
 /*
 // A1 onboarding navigation.
-// A4 registration and A5 login use the API; other controls remain static.
+// A4 registration and A5 login use the API; logout clears in-memory auth.
 */
 
 const onboardingSteps = document.querySelectorAll('[data-onboarding-step]');
@@ -9,6 +9,7 @@ const backButton = document.getElementById('onboarding-back');
 const a2NextButton = document.getElementById('onboarding-a2-next');
 const skipButtons = document.querySelectorAll('[data-onboarding-skip]');
 const navigationButtons = document.querySelectorAll('[data-onboarding-go]');
+const logoutButton = document.getElementById('a5-logout-button');
 
 // Use the local API during development and the deployed API on GitHub Pages.
 const API_BASE =
@@ -89,6 +90,20 @@ const validateA5Username = setupField('a5-username', 'a5-username-error', value 
 const validateA5Password = setupField('a5-password', 'a5-password-error', value => {
   return value ? '' : 'Password is required.';
 });
+
+// JWT logout is client-side because the token is kept only in memory.
+function logoutUser() {
+  authToken = null;
+  currentUser = null;
+  logoutButton.hidden = true;
+
+  const status = document.getElementById('a5-login-status');
+  const password = document.getElementById('a5-password');
+  password.value = '';
+  status.textContent = 'Logged out.';
+}
+
+logoutButton?.addEventListener('click', logoutUser);
 
 async function registerUser() {
   const form = document.getElementById('a4-register-form');
@@ -172,6 +187,7 @@ async function loginUser() {
     // Store only in memory; never use localStorage or sessionStorage.
     authToken = data.token;
     currentUser = data.user;
+    logoutButton.hidden = false;
     status.textContent = `Logged in as ${currentUser.username}.`;
   } catch (err) {
     status.textContent = 'Could not connect to the API. Please try again.';

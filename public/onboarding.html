@@ -432,6 +432,10 @@
               </button>
             </form>
             <p id="a5-login-status" class="mt-4 text-sm" aria-live="polite"></p>
+            <!-- Logout clears the in-memory JWT; there is no server session to revoke. -->
+            <button id="a5-logout-button" type="button" class="mt-4 w-full font-semibold text-forest" hidden>
+              Log out
+            </button>
             <p class="mt-4 text-center text-[#566A5E]">New here?</p>
             <button type="button" data-onboarding-go="4" class="mt-3 w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
               Create account
