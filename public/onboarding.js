@@ -12,6 +12,16 @@ const a2NextButton = document.getElementById('onboarding-a2-next');
 const skipButtons = document.querySelectorAll('[data-onboarding-skip]');
 const navigationButtons = document.querySelectorAll('[data-onboarding-go]');
 
+// Use the local API during development and the deployed API on GitHub Pages.
+const API_BASE =
+  location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000'
+    : 'https://trailhelpsg.vercel.app';
+
+// Confirmed token-storage choice: keep the token only in memory, not in storage.
+let authToken = null;
+let currentUser = null;
+
 // Show only the requested onboarding step and hide the other steps.
 function showOnboardingStep(stepNumber) {
   onboardingSteps.forEach(step => {
@@ -82,17 +92,61 @@ const validateA5Password = setupField('a5-password', 'a5-password-error', value 
   return value ? '' : 'Password is required.';
 });
 
-// Validate on submit attempts too, but never authenticate or submit the form.
-document.querySelectorAll('[data-static-auth-form]').forEach(form => {
-  form.addEventListener('submit', event => {
+async function loginUser() {
+  const button = document.getElementById('a5-login-button');
+  const status = document.getElementById('a5-login-status');
+  const username = document.getElementById('a5-username');
+  const password = document.getElementById('a5-password');
+
+  // Prevent duplicate requests while a login request is already in progress.
+  if (button.disabled) return;
+
+  const usernameValid = validateA5Username();
+  const passwordValid = validateA5Password();
+  if (!usernameValid || !passwordValid) {
+    status.textContent = 'Please correct the highlighted fields.';
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = 'Logging in...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username.value, password: password.value }),
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok || !data.token || !data.user) {
+      status.textContent = data.error || 'Could not log in. Please try again.';
+      return;
+    }
+
+    // Store only in memory; never use localStorage or sessionStorage.
+    authToken = data.token;
+    currentUser = data.user;
+    status.textContent = `Logged in as ${currentUser.username}.`;
+  } catch (err) {
+    status.textContent = 'Could not connect to the API. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// Handle static A4 validation and API-backed A5 login without browser submission.
+document.querySelectorAll('[data-auth-form]').forEach(form => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
 
-    if (form.querySelector('#a4-username')) {
-      validateA4Username();
-      validateA4Password();
-    } else {
-      validateA5Username();
-      validateA5Password();
+    if (form.dataset.authForm === 'login') {
+      await loginUser();
+      return;
     }
+
+    // A4 registration remains a static preview.
+    validateA4Username();
+    validateA4Password();
   });
 });

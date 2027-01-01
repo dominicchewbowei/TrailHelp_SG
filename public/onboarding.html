@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="bg-[#F4F7F2] font-sans text-[#13241A]">
-    <!-- Static A1–A5 review. Navigation is wired; authentication remains disabled. -->
+    <!-- Static A1–A5 review. A5 login uses the API; other auth controls remain disabled. -->
     <main class="min-h-screen px-6 py-6 sm:px-8 md:flex md:items-center md:justify-center">
       <section
         id="onboarding-step-1"
@@ -295,7 +295,7 @@
           <div class="px-6 pb-8 md:p-8">
             <h2 id="onboarding-a4-title" class="text-3xl font-bold">Create your account</h2>
             <p class="mt-2 text-[#566A5E]">Save badges and hikes to your account.</p>
-            <form class="mt-6 grid gap-4" data-static-auth-form>
+            <form class="mt-6 grid gap-4" data-auth-form="register">
               <div>
                 <label for="a4-username" class="font-semibold">Username</label>
                 <input
@@ -351,7 +351,7 @@
         </div>
       </section>
 
-      <!-- A5 static log-in form; authentication is not implemented. -->
+      <!-- A5 login form; the token is kept only in memory after login. -->
       <section
         id="onboarding-step-5"
         data-onboarding-step="5"
@@ -380,7 +380,7 @@
             </div>
             <h2 id="onboarding-a5-title" class="text-3xl font-bold">Welcome back</h2>
             <p class="mt-2 text-[#566A5E]">Log in to see your badges and hikes.</p>
-            <form class="mt-6 grid gap-4" data-static-auth-form>
+            <form id="a5-login-form" class="mt-6 grid gap-4" data-auth-form="login">
               <div>
                 <label for="a5-username" class="font-semibold">Username</label>
                 <input
@@ -412,10 +412,18 @@
                 </div>
                 <p id="a5-password-error" class="mt-2 text-sm text-red-700" aria-live="polite" hidden></p>
               </div>
-              <button type="button" disabled class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white">
+              <!-- Previous disabled static Log in control, kept for reference:
+              <button type="button" disabled>Log in</button>
+              -->
+              <button
+                id="a5-login-button"
+                type="submit"
+                class="w-full rounded-full bg-forest px-6 py-3 font-semibold text-white"
+              >
                 Log in
               </button>
             </form>
+            <p id="a5-login-status" class="mt-4 text-sm" aria-live="polite"></p>
             <p class="mt-4 text-center text-[#566A5E]">New here?</p>
             <button type="button" data-onboarding-go="4" class="mt-3 w-full rounded-full border-2 border-forest px-6 py-3 font-semibold text-forest">
               Create account
