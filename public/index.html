@@ -452,11 +452,14 @@
 <header class="bg-forest text-white px-6 py-4">
       <h1 class="text-2xl font-bold">TrailHelp SG</h1>
       <p class="text-accent mt-1">Find it. Hike it. Badge it.</p>
+      <button id="hikes-nav-button" type="button" class="mt-2 font-semibold text-accent">
+        Hikes
+      </button>
       <button id="trails-logout-button" type="button" class="mt-2 font-semibold text-accent" hidden>
         Log out
       </button>
     </header>
-<main class="max-w-3xl mx-auto px-4 py-6">
+<main id="trails-main" class="max-w-3xl mx-auto px-4 py-6">
       <!-- Step 1: Reserve space for the interactive Leaflet map.
            The trail list, filters, and detail views below remain unchanged. -->
       <section id="trail-map-section" class="mb-6">
@@ -494,6 +497,61 @@
           Back to list
         </button>
       </section>
+    </main>
+
+    <!-- Static D1 Hikes preview. Sample values are not loaded from an API. -->
+    <main id="hikes-main" class="max-w-3xl mx-auto px-4 py-6" hidden>
+      <div class="flex items-center gap-4 mb-4">
+        <h2 class="text-3xl font-bold">Hikes</h2>
+        <button id="back-to-trails-button" type="button" class="ml-auto font-semibold text-forest">
+          Back to trails
+        </button>
+      </div>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4 mb-4">
+        <h3 class="text-lg font-semibold text-[#566A5E]">This month</h3>
+        <p class="text-3xl font-bold">18.4 km</p>
+        <p class="text-[#566A5E]">3 hikes, 2 car-free trips</p>
+      </section>
+
+      <section class="mb-4">
+        <h3 class="text-xl font-semibold">Badges</h3>
+        <div class="flex gap-4 mt-3">
+          <div class="text-center">
+            <div class="h-10 w-10 rounded-full bg-white border-2 border-forest text-forest font-bold py-2">D</div>
+            <p class="mt-2 text-sm">Dairy Farm</p>
+          </div>
+          <div class="text-center">
+            <div class="h-10 w-10 rounded-full bg-white border-2 border-forest text-forest font-bold py-2">B</div>
+            <p class="mt-2 text-sm">Bukit Timah</p>
+          </div>
+          <div class="text-center">
+            <div class="h-10 w-10 rounded-full border-2 border-[#CCDACF] text-[#566A5E] font-bold py-2">M</div>
+            <p class="mt-2 text-sm">MacRitchie</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="text-xl font-semibold">Recent hikes</h3>
+        <ul class="grid gap-3 mt-3 list-none p-0">
+          <li class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+            <strong>Dairy Farm Park</strong>
+            <p class="text-sm text-[#566A5E]">12 Dec, 4.1 km</p>
+            <span class="text-sm font-semibold text-forest">Earned</span>
+          </li>
+          <li class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+            <strong>Southern Ridges</strong>
+            <p class="text-sm text-[#566A5E]">28 Nov, 10 km</p>
+            <span class="text-sm font-semibold text-forest">Simulated</span>
+          </li>
+        </ul>
+      </section>
+
+      <button type="button" disabled class="mt-6 w-full rounded-full bg-accent px-6 py-3 font-semibold text-[#13241A]">
+        Start a hike
+      </button>
+      <p class="mt-2 text-sm text-[#566A5E]">Static preview only; hikes and badge APIs are not implemented yet.</p>
     </main>
     </div>
 

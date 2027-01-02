@@ -13,6 +13,10 @@ const logoutButton = document.getElementById('a5-logout-button');
 const onboardingView = document.getElementById('onboarding-view');
 const trailsView = document.getElementById('trails-view');
 const trailsLogoutButton = document.getElementById('trails-logout-button');
+const trailsMain = document.getElementById('trails-main');
+const hikesMain = document.getElementById('hikes-main');
+const hikesNavButton = document.getElementById('hikes-nav-button');
+const backToTrailsButton = document.getElementById('back-to-trails-button');
 
 // Use the local API during development and the deployed API on GitHub Pages.
 const API_BASE =
@@ -44,11 +48,26 @@ function showOnboardingStep(stepNumber) {
 }
 
 // Switch views without reloading so the in-memory JWT survives navigation.
+function showTrailsContent() {
+  if (!trailsMain || !hikesMain) return;
+  hikesMain.hidden = true;
+  trailsMain.hidden = false;
+  window.dispatchEvent(new Event('trails:show'));
+}
+
 function showTrailsView() {
   if (!onboardingView || !trailsView) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
-  window.dispatchEvent(new Event('trails:show'));
+  showTrailsContent();
+}
+
+function showHikesView() {
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain) return;
+  onboardingView.hidden = true;
+  trailsView.hidden = false;
+  trailsMain.hidden = true;
+  hikesMain.hidden = false;
 }
 
 function showOnboardingView(stepNumber = 5) {
@@ -77,6 +96,10 @@ skipButtons.forEach(button => {
 navigationButtons.forEach(button => {
   button.addEventListener('click', () => showOnboardingStep(button.dataset.onboardingGo));
 });
+
+// Switch between Trails and the static Hikes view without reloading.
+hikesNavButton?.addEventListener('click', showHikesView);
+backToTrailsButton?.addEventListener('click', showTrailsContent);
 
 // Set an accessible inline error without inserting user-controlled HTML.
 function setFieldError(input, errorElement, message) {
