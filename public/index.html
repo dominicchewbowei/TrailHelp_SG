@@ -866,7 +866,7 @@
         <button id="profile-badges-button" type="button" class="flex w-full items-center justify-between px-4 py-3 text-left font-medium">
           Badges <span aria-hidden="true">›</span>
         </button>
-        <button type="button" disabled class="flex w-full items-center justify-between px-4 py-3 text-left font-medium opacity-60">
+        <button id="profile-about-button" type="button" class="flex w-full items-center justify-between px-4 py-3 text-left font-medium">
           About TrailHelp SG <span aria-hidden="true">›</span>
         </button>
       </nav>
@@ -880,6 +880,83 @@
         </button>
       </div>
       <p class="mt-2 text-sm text-[#566A5E]">Static preview only; profile and account-deletion APIs are not implemented yet.</p>
+    </main>
+
+    <!-- Static E2 About preview. Informational content only; no API request is made. -->
+    <main id="about-main" class="max-w-3xl mx-auto px-4 py-6" hidden>
+      <div class="flex items-center gap-4 mb-4">
+        <h2 class="text-3xl font-bold">About TrailHelp SG</h2>
+        <button id="back-to-profile-from-about-button" type="button" class="ml-auto font-semibold text-forest">
+          Back to Profile
+        </button>
+      </div>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+        <h3 class="text-xl font-bold">Find it. Hike it. Badge it.</h3>
+        <p class="mt-2 text-[#566A5E]">A hiking companion for Singapore's NParks trails.</p>
+      </section>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4 mt-4">
+        <h3 class="text-xl font-bold">How it works</h3>
+        <ol class="mt-3 grid gap-3">
+          <li class="flex gap-3">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest font-bold text-forest">1</span>
+            <div>
+              <p class="font-semibold">Pick a trail</p>
+              <p class="text-sm text-[#566A5E]">Filter by difficulty, check weather and closures.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest font-bold text-forest">2</span>
+            <div>
+              <p class="font-semibold">Hike it</p>
+              <p class="text-sm text-[#566A5E]">Track your route with GPS or motion sensors.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest font-bold text-forest">3</span>
+            <div>
+              <p class="font-semibold">Earn the badge</p>
+              <p class="text-sm text-[#566A5E]">Finish the whole route to unlock its badge.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4 mt-4">
+        <h3 class="text-xl font-bold">Tracking</h3>
+        <dl class="mt-3 grid gap-4 sm:grid-cols-3">
+          <div>
+            <dt class="font-semibold">GPS</dt>
+            <dd class="mt-1 text-sm text-[#566A5E]">Used whenever the signal is good.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Motion sensors</dt>
+            <dd class="mt-1 text-sm text-[#566A5E]">Take over automatically when GPS drops.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Simulation</dt>
+            <dd class="mt-1 text-sm text-[#566A5E]">Walks the route at 6 or 40 km/h.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4 mt-4">
+        <h3 class="text-xl font-bold">Data and credits</h3>
+        <ul class="mt-3 grid gap-2 text-sm text-[#566A5E]">
+          <li>Trails: NParks via data.gov.sg</li>
+          <li>Weather: NEA via data.gov.sg</li>
+          <li>Directions: OneMap (SLA)</li>
+          <li>Map: (c) OpenStreetMap contributors</li>
+        </ul>
+      </section>
+
+      <aside class="mt-4 rounded-xl border border-[#F2872B] bg-[#FFF0DA] p-4 text-sm text-[#13241A]">
+        <p class="font-semibold">Trail status may be out of date.</p>
+        <p class="mt-1">Always follow on-site signs.</p>
+        <p class="mt-2">Built for the FED assignment, Diploma in Full Stack Development.</p>
+      </aside>
+      <p class="mt-4 text-sm text-[#566A5E]">Version 1.0</p>
     </main>
     </div>
 
