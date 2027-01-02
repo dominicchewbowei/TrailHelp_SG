@@ -29,6 +29,27 @@ header; refreshing logs the user out. Use strict CSP and safe DOM handling.
 If persistent login is required later, reconsider Option B with CSRF protection
 and browser testing.
 
+## Session expiry and logout
+
+`scheduleAuthExpiry()` in `public/onboarding.js` reads the JWT payload's `exp`
+claim and schedules a browser timer for the token's expiry time. JWT `exp`
+values are seconds since the Unix epoch; the function converts them to
+milliseconds for `Date.now()` and `setTimeout()`.
+
+- After a successful login, the timer is scheduled while the token remains only
+  in memory.
+- Manual logout, a protected API `401`, or a new login clears the existing timer
+  before authentication state is changed again.
+- When the timer fires, `clearAuth()` clears the token and current user, hides
+  the logout controls, clears the password field, and returns to A5 with a
+  session-expired message.
+- If the token cannot be decoded or has no numeric `exp`, the function leaves
+  verification to the API. A protected request that returns `401` dispatches
+  `auth:expired`, which performs the same cleanup.
+- The timer is only a UI convenience, not a security boundary. Browsers can
+  delay timers, so the API must continue to verify the token's signature and
+  expiry on protected requests.
+
 ## CORS usage by scenario
 
 CORS is configured on the **API** (`app.js`), not on the static files. What

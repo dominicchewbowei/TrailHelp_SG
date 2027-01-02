@@ -23,6 +23,7 @@ const API_BASE =
 // Confirmed token-storage choice: keep the token only in memory, not in storage.
 let authToken = null;
 let currentUser = null;
+let authExpiryTimer = null;
 
 // Share read-only auth state with trails.js on the combined page.
 // The token remains in memory and is never written to browser storage.
@@ -128,6 +129,11 @@ const validateA5Password = setupField('a5-password', 'a5-password-error', value 
 
 // Logout and expired-session handling both clear only in-memory auth state.
 function clearAuth(message) {
+  if (authExpiryTimer) {
+    clearTimeout(authExpiryTimer);
+    authExpiryTimer = null;
+  }
+
   authToken = null;
   currentUser = null;
   setLogoutButtonsVisible(false);
@@ -137,6 +143,39 @@ function clearAuth(message) {
   password.value = '';
   status.textContent = message;
   showOnboardingView(5);
+}
+
+function scheduleAuthExpiry(token) {
+  if (authExpiryTimer) {
+    clearTimeout(authExpiryTimer);
+    authExpiryTimer = null;
+  }
+
+  try {
+    const encodedPayload = token.split('.')[1];
+    const base64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+    const payload = JSON.parse(atob(padded));
+
+    if (typeof payload.exp !== 'number') return true;
+
+    // JWT exp is in seconds; Date.now() and setTimeout use milliseconds.
+    const delay = payload.exp * 1000 - Date.now();
+    if (delay <= 0) {
+      clearAuth('Session expired. Please log in again.');
+      return false;
+    }
+
+    // This timer only improves the UI; the API still verifies every token.
+    authExpiryTimer = setTimeout(() => {
+      authExpiryTimer = null;
+      clearAuth('Session expired. Please log in again.');
+    }, delay);
+    return true;
+  } catch (err) {
+    // If decoding fails, let the API verify the token on the next request.
+    return true;
+  }
 }
 
 function logoutUser() {
@@ -233,6 +272,7 @@ async function loginUser() {
     // Store only in memory; never use localStorage or sessionStorage.
     authToken = data.token;
     currentUser = data.user;
+    if (!scheduleAuthExpiry(authToken)) return;
     setLogoutButtonsVisible(true);
     status.textContent = `Logged in as ${currentUser.username}.`;
     showTrailsView();
