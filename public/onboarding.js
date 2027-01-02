@@ -15,6 +15,10 @@ const trailsView = document.getElementById('trails-view');
 const trailsLogoutButton = document.getElementById('trails-logout-button');
 const trailsMain = document.getElementById('trails-main');
 const hikesMain = document.getElementById('hikes-main');
+const hikeDetailMain = document.getElementById('hike-detail-main');
+const viewDairyFarmHikeButton = document.getElementById('view-dairy-farm-hike-button');
+const backToHikesFromHikeButton = document.getElementById('back-to-hikes-from-hike-button');
+const viewBadgeFromHikeButton = document.getElementById('view-badge-from-hike-button');
 const hikesNavButton = document.getElementById('hikes-nav-button');
 const backToTrailsButton = document.getElementById('back-to-trails-button');
 const badgesMain = document.getElementById('badges-main');
@@ -67,11 +71,12 @@ function closeResetBadgeDialog() {
 // Switch views without reloading so the in-memory JWT survives navigation.
 function showTrailsContent() {
   closeResetBadgeDialog();
-  if (!trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  if (!trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain || !hikeDetailMain) return;
   hikesMain.hidden = true;
   badgesMain.hidden = true;
   badgeDetailMain.hidden = true;
   simulatedBadgeDetailMain.hidden = true;
+  hikeDetailMain.hidden = true;
   trailsMain.hidden = false;
   window.dispatchEvent(new Event('trails:show'));
 }
@@ -85,7 +90,7 @@ function showTrailsView() {
 
 function showHikesView() {
   closeResetBadgeDialog();
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain || !hikeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
@@ -93,11 +98,12 @@ function showHikesView() {
   badgesMain.hidden = true;
   badgeDetailMain.hidden = true;
   simulatedBadgeDetailMain.hidden = true;
+  hikeDetailMain.hidden = true;
 }
 
 function showBadgesView() {
   closeResetBadgeDialog();
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain || !hikeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
@@ -105,11 +111,12 @@ function showBadgesView() {
   badgesMain.hidden = false;
   badgeDetailMain.hidden = true;
   simulatedBadgeDetailMain.hidden = true;
+  hikeDetailMain.hidden = true;
 }
 
 function showBadgeDetail() {
   closeResetBadgeDialog();
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain || !hikeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
@@ -117,18 +124,33 @@ function showBadgeDetail() {
   badgesMain.hidden = true;
   badgeDetailMain.hidden = false;
   simulatedBadgeDetailMain.hidden = true;
+  hikeDetailMain.hidden = true;
 }
 
 function showSimulatedBadgeDetail() {
   closeResetBadgeDialog();
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain || !hikeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
   hikesMain.hidden = true;
   badgesMain.hidden = true;
   badgeDetailMain.hidden = true;
+  hikeDetailMain.hidden = true;
   simulatedBadgeDetailMain.hidden = false;
+}
+
+function showHikeDetail() {
+  closeResetBadgeDialog();
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain || !hikeDetailMain) return;
+  onboardingView.hidden = true;
+  trailsView.hidden = false;
+  trailsMain.hidden = true;
+  hikesMain.hidden = true;
+  badgesMain.hidden = true;
+  badgeDetailMain.hidden = true;
+  simulatedBadgeDetailMain.hidden = true;
+  hikeDetailMain.hidden = false;
 }
 
 function showOnboardingView(stepNumber = 5) {
@@ -164,6 +186,9 @@ hikesNavButton?.addEventListener('click', showHikesView);
 backToTrailsButton?.addEventListener('click', showTrailsContent);
 seeAllBadgesButton?.addEventListener('click', showBadgesView);
 backToHikesButton?.addEventListener('click', showHikesView);
+viewDairyFarmHikeButton?.addEventListener('click', showHikeDetail);
+backToHikesFromHikeButton?.addEventListener('click', showHikesView);
+viewBadgeFromHikeButton?.addEventListener('click', showBadgeDetail);
 viewDairyFarmBadgeButton?.addEventListener('click', showBadgeDetail);
 backToBadgesButton?.addEventListener('click', showBadgesView);
 viewSouthernRidgesBadgeButton?.addEventListener('click', showSimulatedBadgeDetail);
