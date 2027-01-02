@@ -455,6 +455,9 @@
       <button id="hikes-nav-button" type="button" class="mt-2 font-semibold text-accent">
         Hikes
       </button>
+      <button id="profile-nav-button" type="button" class="mt-2 font-semibold text-accent" hidden>
+        Profile
+      </button>
       <button id="trails-logout-button" type="button" class="mt-2 font-semibold text-accent" hidden>
         Log out
       </button>
@@ -842,6 +845,41 @@
         </button>
       </div>
       <p class="mt-2 text-sm text-[#566A5E]">Static preview only; hike and badge APIs are not implemented yet.</p>
+    </main>
+
+    <!-- Static E1 Profile preview. Sample values are not loaded from an API. -->
+    <main id="profile-main" class="max-w-3xl mx-auto px-4 py-6" hidden>
+      <h2 class="text-3xl font-bold mb-4">Profile</h2>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4 flex items-center gap-4">
+        <div class="h-16 w-16 rounded-full bg-[#DCEBDD] border-2 border-forest text-forest font-bold py-4 text-center">H</div>
+        <div>
+          <h3 class="text-xl font-bold">@hikerjane</h3>
+          <p class="text-sm text-[#566A5E]">Member since Dec 2026 (sample)</p>
+        </div>
+      </section>
+
+      <nav class="mt-4 bg-white border border-[#CCDACF] rounded-2xl divide-y divide-[#CCDACF]" aria-label="Profile links">
+        <button id="profile-my-hikes-button" type="button" class="flex w-full items-center justify-between px-4 py-3 text-left font-medium">
+          My hikes <span aria-hidden="true">›</span>
+        </button>
+        <button id="profile-badges-button" type="button" class="flex w-full items-center justify-between px-4 py-3 text-left font-medium">
+          Badges <span aria-hidden="true">›</span>
+        </button>
+        <button type="button" disabled class="flex w-full items-center justify-between px-4 py-3 text-left font-medium opacity-60">
+          About TrailHelp SG <span aria-hidden="true">›</span>
+        </button>
+      </nav>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        <button id="profile-logout-button" type="button" class="rounded-full border border-forest px-4 py-2 font-semibold text-forest">
+          Log out
+        </button>
+        <button type="button" disabled class="rounded-full border border-[#B3321F] px-4 py-2 font-semibold text-[#B3321F] opacity-60">
+          Delete account
+        </button>
+      </div>
+      <p class="mt-2 text-sm text-[#566A5E]">Static preview only; profile and account-deletion APIs are not implemented yet.</p>
     </main>
     </div>
 
