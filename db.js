@@ -1,6 +1,9 @@
 // Shared Postgres connection for the API and seed script.
 // postgres@4 is ESM-only, so it is loaded with dynamic import() from CommonJS.
-require('dotenv').config();
+const path = require('path');
+
+// Load the project .env regardless of the folder used to start scripts.
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 // Cache the Promise so repeated requests reuse one connection pool.
 let sqlPromise;

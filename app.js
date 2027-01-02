@@ -1,4 +1,7 @@
-require('dotenv').config();
+const path = require('path');
+
+// Load the project .env regardless of the folder used to start the API.
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');

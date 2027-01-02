@@ -4,9 +4,11 @@
 // Run db/trails.sql first to create the table.
 // Uses the shared getSql() helper, which loads postgres@4 with dynamic import().
 
-require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
+
+// Load the project .env regardless of the folder used to start the seed script.
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const { getSql } = require('../db');
 
 const ROOT = path.join(__dirname, '..');
