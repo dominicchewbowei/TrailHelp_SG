@@ -17,6 +17,9 @@ const trailsMain = document.getElementById('trails-main');
 const hikesMain = document.getElementById('hikes-main');
 const hikesNavButton = document.getElementById('hikes-nav-button');
 const backToTrailsButton = document.getElementById('back-to-trails-button');
+const badgesMain = document.getElementById('badges-main');
+const seeAllBadgesButton = document.getElementById('see-all-badges-button');
+const backToHikesButton = document.getElementById('back-to-hikes-button');
 
 // Use the local API during development and the deployed API on GitHub Pages.
 const API_BASE =
@@ -49,8 +52,9 @@ function showOnboardingStep(stepNumber) {
 
 // Switch views without reloading so the in-memory JWT survives navigation.
 function showTrailsContent() {
-  if (!trailsMain || !hikesMain) return;
+  if (!trailsMain || !hikesMain || !badgesMain) return;
   hikesMain.hidden = true;
+  badgesMain.hidden = true;
   trailsMain.hidden = false;
   window.dispatchEvent(new Event('trails:show'));
 }
@@ -63,11 +67,21 @@ function showTrailsView() {
 }
 
 function showHikesView() {
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
   hikesMain.hidden = false;
+  badgesMain.hidden = true;
+}
+
+function showBadgesView() {
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain) return;
+  onboardingView.hidden = true;
+  trailsView.hidden = false;
+  trailsMain.hidden = true;
+  hikesMain.hidden = true;
+  badgesMain.hidden = false;
 }
 
 function showOnboardingView(stepNumber = 5) {
@@ -97,9 +111,11 @@ navigationButtons.forEach(button => {
   button.addEventListener('click', () => showOnboardingStep(button.dataset.onboardingGo));
 });
 
-// Switch between Trails and the static Hikes view without reloading.
+// Switch between Trails, Hikes, and Badges without reloading.
 hikesNavButton?.addEventListener('click', showHikesView);
 backToTrailsButton?.addEventListener('click', showTrailsContent);
+seeAllBadgesButton?.addEventListener('click', showBadgesView);
+backToHikesButton?.addEventListener('click', showHikesView);
 
 // Set an accessible inline error without inserting user-controlled HTML.
 function setFieldError(input, errorElement, message) {

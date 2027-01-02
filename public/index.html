@@ -515,7 +515,12 @@
       </section>
 
       <section class="mb-4">
-        <h3 class="text-xl font-semibold">Badges</h3>
+        <div class="flex items-center gap-4">
+          <h3 class="text-xl font-semibold">Badges</h3>
+          <button id="see-all-badges-button" type="button" class="ml-auto font-semibold text-forest">
+            See all
+          </button>
+        </div>
         <div class="flex gap-4 mt-3">
           <div class="text-center">
             <div class="h-10 w-10 rounded-full bg-white border-2 border-forest text-forest font-bold py-2">D</div>
@@ -552,6 +557,78 @@
         Start a hike
       </button>
       <p class="mt-2 text-sm text-[#566A5E]">Static preview only; hikes and badge APIs are not implemented yet.</p>
+    </main>
+
+    <!-- Static D2 Badges List preview. Sample values are not loaded from an API. -->
+    <main id="badges-main" class="max-w-3xl mx-auto px-4 py-6" hidden>
+      <div class="flex items-center gap-4 mb-4">
+        <h2 class="text-3xl font-bold">Badges</h2>
+        <button id="back-to-hikes-button" type="button" class="ml-auto font-semibold text-forest">
+          Back to hikes
+        </button>
+      </div>
+
+      <section class="bg-white border border-[#CCDACF] rounded-2xl p-4 mb-4">
+        <p class="font-semibold">2 of 26 earned, 1 simulated</p>
+        <p class="mt-2 text-sm text-[#566A5E]">Saved to your account (sample)</p>
+      </section>
+
+      <div class="flex gap-3 mb-4">
+        <span class="rounded-full bg-forest px-3 py-1 text-white">All</span>
+        <span class="rounded-full border border-[#CCDACF] px-3 py-1">Earned</span>
+        <span class="rounded-full border border-[#CCDACF] px-3 py-1">To do</span>
+        <span class="rounded-full border border-[#CCDACF] px-3 py-1">Simulated</span>
+      </div>
+
+      <div class="grid gap-3">
+        <article class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+          <div class="flex items-center gap-4">
+            <div class="h-10 w-10 rounded-full bg-white border-2 border-forest text-forest font-bold py-2 text-center">D</div>
+            <div>
+              <h3 class="font-semibold">Dairy Farm Park</h3>
+              <p class="text-sm text-[#566A5E]">Earned</p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+          <div class="flex items-center gap-4">
+            <div class="h-10 w-10 rounded-full bg-white border-2 border-forest text-forest font-bold py-2 text-center">B</div>
+            <div>
+              <h3 class="font-semibold">Bukit Timah Hill</h3>
+              <p class="text-sm text-[#566A5E]">Earned</p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+          <div class="flex items-center gap-4">
+            <div class="h-10 w-10 rounded-full border-2 border-[#CCDACF] text-[#566A5E] font-bold py-2 text-center">S</div>
+            <div>
+              <h3 class="font-semibold">Southern Ridges</h3>
+              <p class="text-sm text-[#566A5E]">Simulated</p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+          <div class="flex items-center gap-4">
+            <div class="h-10 w-10 rounded-full border-2 border-[#CCDACF] text-[#566A5E] font-bold py-2 text-center">M</div>
+            <div>
+              <h3 class="font-semibold">MacRitchie Loop</h3>
+              <p class="text-sm text-[#566A5E]">Not yet</p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-white border border-[#CCDACF] rounded-2xl p-4">
+          <div class="flex items-center gap-4">
+            <div class="h-10 w-10 rounded-full border-2 border-[#CCDACF] text-[#566A5E] font-bold py-2 text-center">-</div>
+            <div>
+              <h3 class="font-semibold">Forest Walk</h3>
+              <p class="text-sm text-[#566A5E]">Closed</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-4 text-sm text-[#566A5E]">Static preview only; badge API and filters are not implemented yet.</p>
     </main>
     </div>
 
