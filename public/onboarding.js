@@ -20,6 +20,12 @@ const backToTrailsButton = document.getElementById('back-to-trails-button');
 const badgesMain = document.getElementById('badges-main');
 const seeAllBadgesButton = document.getElementById('see-all-badges-button');
 const backToHikesButton = document.getElementById('back-to-hikes-button');
+const badgeDetailMain = document.getElementById('badge-detail-main');
+const viewDairyFarmBadgeButton = document.getElementById('view-dairy-farm-badge-button');
+const backToBadgesButton = document.getElementById('back-to-badges-button');
+const simulatedBadgeDetailMain = document.getElementById('simulated-badge-detail-main');
+const viewSouthernRidgesBadgeButton = document.getElementById('view-southern-ridges-badge-button');
+const backToBadgesFromSimulatedButton = document.getElementById('back-to-badges-from-simulated-button');
 
 // Use the local API during development and the deployed API on GitHub Pages.
 const API_BASE =
@@ -52,9 +58,11 @@ function showOnboardingStep(stepNumber) {
 
 // Switch views without reloading so the in-memory JWT survives navigation.
 function showTrailsContent() {
-  if (!trailsMain || !hikesMain || !badgesMain) return;
+  if (!trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   hikesMain.hidden = true;
   badgesMain.hidden = true;
+  badgeDetailMain.hidden = true;
+  simulatedBadgeDetailMain.hidden = true;
   trailsMain.hidden = false;
   window.dispatchEvent(new Event('trails:show'));
 }
@@ -67,21 +75,47 @@ function showTrailsView() {
 }
 
 function showHikesView() {
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
   hikesMain.hidden = false;
   badgesMain.hidden = true;
+  badgeDetailMain.hidden = true;
+  simulatedBadgeDetailMain.hidden = true;
 }
 
 function showBadgesView() {
-  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain) return;
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
   trailsMain.hidden = true;
   hikesMain.hidden = true;
   badgesMain.hidden = false;
+  badgeDetailMain.hidden = true;
+  simulatedBadgeDetailMain.hidden = true;
+}
+
+function showBadgeDetail() {
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  onboardingView.hidden = true;
+  trailsView.hidden = false;
+  trailsMain.hidden = true;
+  hikesMain.hidden = true;
+  badgesMain.hidden = true;
+  badgeDetailMain.hidden = false;
+  simulatedBadgeDetailMain.hidden = true;
+}
+
+function showSimulatedBadgeDetail() {
+  if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
+  onboardingView.hidden = true;
+  trailsView.hidden = false;
+  trailsMain.hidden = true;
+  hikesMain.hidden = true;
+  badgesMain.hidden = true;
+  badgeDetailMain.hidden = true;
+  simulatedBadgeDetailMain.hidden = false;
 }
 
 function showOnboardingView(stepNumber = 5) {
@@ -111,11 +145,15 @@ navigationButtons.forEach(button => {
   button.addEventListener('click', () => showOnboardingStep(button.dataset.onboardingGo));
 });
 
-// Switch between Trails, Hikes, and Badges without reloading.
+// Switch between the app views without reloading.
 hikesNavButton?.addEventListener('click', showHikesView);
 backToTrailsButton?.addEventListener('click', showTrailsContent);
 seeAllBadgesButton?.addEventListener('click', showBadgesView);
 backToHikesButton?.addEventListener('click', showHikesView);
+viewDairyFarmBadgeButton?.addEventListener('click', showBadgeDetail);
+backToBadgesButton?.addEventListener('click', showBadgesView);
+viewSouthernRidgesBadgeButton?.addEventListener('click', showSimulatedBadgeDetail);
+backToBadgesFromSimulatedButton?.addEventListener('click', showBadgesView);
 
 // Set an accessible inline error without inserting user-controlled HTML.
 function setFieldError(input, errorElement, message) {
