@@ -672,7 +672,14 @@
 
       <p class="mt-4 text-sm text-[#566A5E]">Saved to your account (sample)</p>
       <div class="flex gap-3 mt-6">
-        <button type="button" disabled class="rounded-full border px-4 py-2 font-semibold text-red-700">
+        <!-- Enable only the D5 preview dialog; the reset API is not implemented yet. -->
+        <button
+          id="reset-badge-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="reset-badge-dialog"
+          class="rounded-full border px-4 py-2 font-semibold text-red-700"
+        >
           Reset badge
         </button>
         <button type="button" disabled class="rounded-full bg-accent px-4 py-2 font-semibold text-[#13241A]">
@@ -730,6 +737,34 @@
       </div>
       <p class="mt-2 text-sm text-[#566A5E]">Static preview only; badge and hike APIs are not implemented yet.</p>
     </main>
+
+    <!-- Static D5 Reset Badge confirmation dialog. No API request is made. -->
+    <dialog
+      id="reset-badge-dialog"
+      aria-labelledby="reset-badge-dialog-title"
+      aria-describedby="reset-badge-dialog-description"
+      class="w-full max-w-md rounded-2xl border border-[#CCDACF] bg-white p-6 text-[#13241A] shadow-lg backdrop:bg-black/50"
+    >
+      <h2 id="reset-badge-dialog-title" class="text-2xl font-bold">Reset this badge?</h2>
+      <p id="reset-badge-dialog-description" class="mt-3 text-[#566A5E]">
+        This removes the badge from your account. You can earn it again by completing the route.
+      </p>
+      <label class="mt-5 flex items-start gap-3 text-sm">
+        <input id="delete-hike-path-checkbox" type="checkbox" class="mt-1" />
+        <span>Also delete the recorded hike path</span>
+      </label>
+      <p class="mt-3 text-sm text-[#566A5E]">
+        Static preview only; no badge or hike data will be deleted.
+      </p>
+      <div class="mt-6 flex gap-3">
+        <button id="cancel-reset-badge-button" type="button" class="rounded-full border border-forest px-4 py-2 font-semibold text-forest">
+          Cancel
+        </button>
+        <button type="button" disabled class="rounded-full bg-[#B3321F] px-4 py-2 font-semibold text-white opacity-60">
+          Reset badge
+        </button>
+      </div>
+    </dialog>
     </div>
 
     <!-- Load Leaflet first, then onboarding navigation, then the trails UI. -->

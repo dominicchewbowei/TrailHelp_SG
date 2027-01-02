@@ -26,6 +26,9 @@ const backToBadgesButton = document.getElementById('back-to-badges-button');
 const simulatedBadgeDetailMain = document.getElementById('simulated-badge-detail-main');
 const viewSouthernRidgesBadgeButton = document.getElementById('view-southern-ridges-badge-button');
 const backToBadgesFromSimulatedButton = document.getElementById('back-to-badges-from-simulated-button');
+const resetBadgeButton = document.getElementById('reset-badge-button');
+const resetBadgeDialog = document.getElementById('reset-badge-dialog');
+const cancelResetBadgeButton = document.getElementById('cancel-reset-badge-button');
 
 // Use the local API during development and the deployed API on GitHub Pages.
 const API_BASE =
@@ -56,8 +59,14 @@ function showOnboardingStep(stepNumber) {
   });
 }
 
+// Close the D5 dialog when navigating away from the badge detail view.
+function closeResetBadgeDialog() {
+  if (resetBadgeDialog?.open) resetBadgeDialog.close();
+}
+
 // Switch views without reloading so the in-memory JWT survives navigation.
 function showTrailsContent() {
+  closeResetBadgeDialog();
   if (!trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   hikesMain.hidden = true;
   badgesMain.hidden = true;
@@ -75,6 +84,7 @@ function showTrailsView() {
 }
 
 function showHikesView() {
+  closeResetBadgeDialog();
   if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
@@ -86,6 +96,7 @@ function showHikesView() {
 }
 
 function showBadgesView() {
+  closeResetBadgeDialog();
   if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
@@ -97,6 +108,7 @@ function showBadgesView() {
 }
 
 function showBadgeDetail() {
+  closeResetBadgeDialog();
   if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
@@ -108,6 +120,7 @@ function showBadgeDetail() {
 }
 
 function showSimulatedBadgeDetail() {
+  closeResetBadgeDialog();
   if (!onboardingView || !trailsView || !trailsMain || !hikesMain || !badgesMain || !badgeDetailMain || !simulatedBadgeDetailMain) return;
   onboardingView.hidden = true;
   trailsView.hidden = false;
@@ -119,6 +132,7 @@ function showSimulatedBadgeDetail() {
 }
 
 function showOnboardingView(stepNumber = 5) {
+  closeResetBadgeDialog();
   if (!onboardingView || !trailsView) return;
   trailsView.hidden = true;
   onboardingView.hidden = false;
@@ -154,6 +168,16 @@ viewDairyFarmBadgeButton?.addEventListener('click', showBadgeDetail);
 backToBadgesButton?.addEventListener('click', showBadgesView);
 viewSouthernRidgesBadgeButton?.addEventListener('click', showSimulatedBadgeDetail);
 backToBadgesFromSimulatedButton?.addEventListener('click', showBadgesView);
+
+// D5 preview: open and close the confirmation dialog without changing saved data.
+resetBadgeButton?.addEventListener('click', () => {
+  if (resetBadgeDialog && !resetBadgeDialog.open) {
+    resetBadgeDialog.showModal();
+  }
+});
+cancelResetBadgeButton?.addEventListener('click', () => {
+  if (resetBadgeDialog?.open) resetBadgeDialog.close();
+});
 
 // Set an accessible inline error without inserting user-controlled HTML.
 function setFieldError(input, errorElement, message) {
