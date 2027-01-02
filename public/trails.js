@@ -15,6 +15,7 @@ const trailTypeFilterEl = document.getElementById('trail-type-filter');
 
 // Keep the complete API response so filters can be applied without more requests.
 let allTrails = [];
+let trailsLoaded = false;
 
 const mapEl = document.getElementById('trail-map');
 
@@ -189,12 +190,23 @@ function applyFilters() {
   renderTrails(filteredTrails);
 }
 
-// Load and render the trail list from the API.
+// Read the shared in-memory token without copying it into browser storage.
+function getAuthHeaders() {
+  const token = window.trailHelpAuth?.token;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+// Load and render the trail list only after an authenticated user opens the view.
 async function loadTrails() {
+  if (trailsLoaded || !window.trailHelpAuth?.token) return;
+
   try {
-    const res = await fetch(`${TRAILS_API_BASE}/api/trails`);
+    const res = await fetch(`${TRAILS_API_BASE}/api/trails`, {
+      headers: getAuthHeaders(),
+    });
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     allTrails = await res.json();
+    trailsLoaded = true;
 
     // Previous marker-loading approach, kept for reference. Markers now render
     // with the filtered list in renderTrailheadMarkers().
@@ -232,7 +244,9 @@ async function loadTrails() {
 
 // Show trail detail (including geometry info) in the detail panel.
 async function showDetail(slug) {
-  const res = await fetch(`${TRAILS_API_BASE}/api/trails/${encodeURIComponent(slug)}`);
+  const res = await fetch(`${TRAILS_API_BASE}/api/trails/${encodeURIComponent(slug)}`, {
+    headers: getAuthHeaders(),
+  });
   if (!res.ok) {
     statusEl.textContent = `Could not load trail: ${res.status}`;
     return;
@@ -297,4 +311,5 @@ document.getElementById('back-button').addEventListener('click', () => {
 difficultyFilterEl.addEventListener('change', applyFilters);
 trailTypeFilterEl.addEventListener('change', applyFilters);
 
-loadTrails();
+// The combined page dispatches this event after a successful login.
+window.addEventListener('trails:show', loadTrails);

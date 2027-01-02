@@ -69,8 +69,9 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+// Trail routes require a verified JWT; the health check remains public.
 // List trails (lightweight: no geometry, so the list stays small).
-app.get('/api/trails', async (req, res) => {
+app.get('/api/trails', authenticateToken, async (req, res) => {
   try {
     // Load postgres@4 lazily; dynamic import() is asynchronous.
     const sql = await getSql();
@@ -90,7 +91,7 @@ app.get('/api/trails', async (req, res) => {
 // Trail detail by slug, including GeoJSON geometry for the map.
 // The slug comes from the URL, so it is passed as a query parameter
 // (never string-built SQL) - this prevents SQL injection.
-app.get('/api/trails/:slug', async (req, res) => {
+app.get('/api/trails/:slug', authenticateToken, async (req, res) => {
   try {
     // Load postgres@4 lazily; dynamic import() is asynchronous.
     const sql = await getSql();

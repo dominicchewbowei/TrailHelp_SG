@@ -24,6 +24,17 @@ const API_BASE =
 let authToken = null;
 let currentUser = null;
 
+// Share read-only auth state with trails.js on the combined page.
+// The token remains in memory and is never written to browser storage.
+window.trailHelpAuth = {
+  get token() {
+    return authToken;
+  },
+  get user() {
+    return currentUser;
+  },
+};
+
 // Show only the requested onboarding step and hide the other steps.
 function showOnboardingStep(stepNumber) {
   onboardingSteps.forEach(step => {
