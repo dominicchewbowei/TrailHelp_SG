@@ -196,6 +196,15 @@ function getAuthHeaders() {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+// Let the onboarding script clear an expired session when the API returns 401.
+function handleAuthResponse(res) {
+  if (res.status === 401) {
+    window.dispatchEvent(new Event('auth:expired'));
+    return true;
+  }
+  return false;
+}
+
 // Load and render the trail list only after an authenticated user opens the view.
 async function loadTrails() {
   if (trailsLoaded || !window.trailHelpAuth?.token) return;
@@ -204,6 +213,7 @@ async function loadTrails() {
     const res = await fetch(`${TRAILS_API_BASE}/api/trails`, {
       headers: getAuthHeaders(),
     });
+    if (handleAuthResponse(res)) return;
     if (!res.ok) throw new Error(`API returned ${res.status}`);
     allTrails = await res.json();
     trailsLoaded = true;
@@ -247,6 +257,7 @@ async function showDetail(slug) {
   const res = await fetch(`${TRAILS_API_BASE}/api/trails/${encodeURIComponent(slug)}`, {
     headers: getAuthHeaders(),
   });
+  if (handleAuthResponse(res)) return;
   if (!res.ok) {
     statusEl.textContent = `Could not load trail: ${res.status}`;
     return;

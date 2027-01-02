@@ -126,8 +126,8 @@ const validateA5Password = setupField('a5-password', 'a5-password-error', value 
   return value ? '' : 'Password is required.';
 });
 
-// JWT logout is client-side because the token is kept only in memory.
-function logoutUser() {
+// Logout and expired-session handling both clear only in-memory auth state.
+function clearAuth(message) {
   authToken = null;
   currentUser = null;
   setLogoutButtonsVisible(false);
@@ -135,12 +135,21 @@ function logoutUser() {
   const status = document.getElementById('a5-login-status');
   const password = document.getElementById('a5-password');
   password.value = '';
-  status.textContent = 'Logged out.';
+  status.textContent = message;
   showOnboardingView(5);
+}
+
+function logoutUser() {
+  clearAuth('Logged out.');
 }
 
 logoutButton?.addEventListener('click', logoutUser);
 trailsLogoutButton?.addEventListener('click', logoutUser);
+
+// Protected API requests use this event when the server rejects an expired token.
+window.addEventListener('auth:expired', () => {
+  clearAuth('Session expired. Please log in again.');
+});
 
 async function registerUser() {
   const form = document.getElementById('a4-register-form');
